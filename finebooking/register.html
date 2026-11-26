@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Register · Fine Booking Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css"><link rel="stylesheet" href="/css/forms.css">
+<link rel="stylesheet" href="/css/sidebar.css"><link rel="stylesheet" href="/css/dashboard.css"><link rel="stylesheet" href="/css/responsive.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="/js/firebase.js"></script><script src="/js/auth.js"></script>
+<link rel="stylesheet" href="/css/premium.css"></head><body>
+<div class="auth"><div class="card">
+  <h1>Register your business</h1><p class="sub">We review every account before it goes live.</p>
+  <label for="bname">Business name</label><input id="bname">
+  <label for="btype">Business type</label>
+  <select id="btype"><option value="">Choose one</option><option value="hotel">Hotel</option><option value="guesthouse">Guesthouse</option><option value="motel">Motel</option><option value="airbnb">Airbnb host</option><option value="restaurant">Restaurant</option><option value="cafe">Cafe</option><option value="bar">Bar or lounge</option></select>
+  <label for="phone">Phone / WhatsApp</label><input id="phone" type="tel">
+  <label for="email">Email</label><input id="email" type="email" autocomplete="username">
+  <label for="pass">Password (6+ characters)</label><input id="pass" type="password" autocomplete="new-password">
+  <button class="btn" id="go">Create account</button>
+  <div class="msg" id="msg"></div>
+  <p class="alt">Already registered? <a href="/login.html">Sign in</a></p>
+</div></div>
+<script>
+document.getElementById('go').onclick=async e=>{
+  const b=e.target,m=document.getElementById('msg'); m.className='msg'; m.textContent='';
+  if(!bname.value.trim()||!btype.value||!phone.value.trim()){ m.textContent='Fill in business name, type and phone.'; return; }
+  b.disabled=true;
+  try{
+    const cred=await fbAuth.createUserWithEmailAndPassword(email.value.trim(),pass.value);
+    const uid=cred.user.uid, now=Date.now();
+    const bref=fbDb.collection('businesses').doc();
+    await bref.set({ownerUid:uid,name:bname.value.trim(),type:btype.value,phone:phone.value.trim(),status:'pending',createdAt:now});
+    await fbDb.collection('users').doc(uid).set({role:'business',businessId:bref.id,businessName:bname.value.trim(),businessType:btype.value,email:email.value.trim(),status:'pending',createdAt:now});
+    await fbAuth.signOut();
+    location.replace('/login.html?err=pending');
+  }catch(err){
+    m.textContent = err.code==='auth/email-already-in-use' ? 'That email already has an account. Sign in instead.' : err.code==='auth/weak-password' ? 'Use a password with at least 6 characters.' : 'Could not create the account: '+(err.message||'try again');
+    b.disabled=false;
+  }
+};
+</script></body></html>

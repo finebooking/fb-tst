@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · Fine Booking Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css"><link rel="stylesheet" href="/css/forms.css">
+<link rel="stylesheet" href="/css/sidebar.css"><link rel="stylesheet" href="/css/dashboard.css"><link rel="stylesheet" href="/css/responsive.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="/js/firebase.js"></script><script src="/js/auth.js"></script>
+<link rel="stylesheet" href="/css/premium.css"></head><body>
+<div class="auth"><div class="card">
+  <h1>Sign in</h1><p class="sub">Fine Booking Manager</p>
+  <div class="msg" id="note"></div>
+  <label for="email">Email</label><input id="email" type="email" autocomplete="username">
+  <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password">
+  <button class="btn" id="go">Sign in</button>
+  <div class="msg" id="msg"></div>
+  <p class="alt">New business? <a href="/register.html">Register</a></p>
+</div></div>
+<script>
+const NOTES={pending:'Your account is waiting for approval. We will contact you on WhatsApp once it is approved.',suspended:'This account is suspended. Contact Fine Booking support.',noprofile:'No account profile found for this login. Register first or contact support.'};
+const q=new URLSearchParams(location.search).get('err'); if(q&&NOTES[q]) document.getElementById('note').textContent=NOTES[q];
+document.getElementById('go').onclick=async e=>{
+  const b=e.target,m=document.getElementById('msg'); b.disabled=true; m.textContent='';
+  try{ await fbAuth.signInWithEmailAndPassword(email.value.trim(),pass.value); location.replace('/dashboard.html'); }
+  catch(err){ m.textContent='That email or password is not right.'; b.disabled=false; }
+};
+</script></body></html>

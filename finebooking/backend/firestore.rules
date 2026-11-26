@@ -1,0 +1,102 @@
+// DRAFT — DO NOT PASTE OVER YOUR LIVE RULES.
+// Publishing replaces everything, and your live site depends on your current rules for
+// listings, bookings, meta, partners, reviews and submissions. Add the blocks below INTO your
+// existing rules. Overlapping `match` blocks are allowed: access is granted if ANY block allows it,
+// so the bookings block here only ADDS owner access and does not change what your site does today.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function meDoc() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function hasProfile() { return signedIn() && exists(/databases/$(db)/documents/users/$(request.auth.uid)); }
+    function isAdmin() { return hasProfile() && meDoc().role == 'admin'; }
+    function isApproved() { return hasProfile() && meDoc().status == 'approved'; }
+    function ownsDoc() { return isApproved() && resource.data.ownerUid == request.auth.uid; }
+    function rate() {
+      return exists(/databases/$(db)/documents/settings/platform)
+        ? get(/databases/$(db)/documents/settings/platform).data.get('commissionRate', 10) : 10;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // Only the exact fields the signup form writes (blocks pre-seeding listingNames, role, etc.),
+      // and the businessId must be a business this same person created.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['role','businessId','businessName','businessType','email','status','createdAt'])
+        && request.resource.data.role == 'business' && request.resource.data.status == 'pending'
+        && get(/databases/$(db)/documents/businesses/$(request.resource.data.businessId)).data.ownerUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+    match /businesses/{id} {
+      allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerUid','name','type','phone','status','createdAt'])
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+    match /listingOwners/{id} {
+      allow read: if signedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+    match /auditLogs/{id} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Business-owned records: roomTypes, rooms, properties, blockedDates
+    match /{col}/{id} {
+      allow read, update, delete: if col in ['roomTypes','rooms','properties','blockedDates'] && (ownsDoc() || isAdmin());
+      allow create: if col in ['roomTypes','rooms','properties','blockedDates'] && isApproved()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.businessId == meDoc().businessId;
+    }
+
+    match /changeRequests/{id} {
+      allow create: if isApproved() && request.resource.data.ownerUid == request.auth.uid;
+      allow read, update: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /subscriptions/{bid} {
+      allow read: if isAdmin() || (isApproved() && meDoc().businessId == bid);
+      allow write: if isAdmin();
+    }
+    match /payments/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // ADDS owner access to bookings of their linked listings (admin links them in Super Admin > Listings).
+    // Your existing bookings rules stay as they are. Admin read/update of bookings must already be allowed there.
+    match /bookings/{ref} {
+      allow read: if isApproved() && resource.data.listingName in meDoc().get('listingNames', []);
+      allow update: if isApproved() && resource.data.listingName in meDoc().get('listingNames', [])
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status','stayStatus','amount','paid','paidAt','commission','businessId'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['businessId'])
+            || request.resource.data.businessId == meDoc().businessId)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['amount'])
+            || (request.resource.data.businessId == meDoc().businessId
+                && request.resource.data.commission == (request.resource.data.paid ? math.floor(request.resource.data.amount * rate() / 100) : 0)));
+    }
+
+    // ---- GUEST ACCOUNTS (public site) ----
+    // Guests live in `guests`, never in `users` (that collection decides who is admin/business).
+    match /guests/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','email','saved','createdAt'])
+        && (!('saved' in request.resource.data) || (request.resource.data.saved is list && request.resource.data.saved.size() <= 300));
+      allow delete: if false;
+    }
+    // A guest can read only the bookings made while signed in as them (powers "My bookings").
+    match /bookings/{ref} {
+      allow read: if signedIn() && resource.data.get('guestUid', '') == request.auth.uid;
+    }
+    // IMPORTANT: in your LIVE rules, every write to listings, partners, meta, submissions review etc.
+    // must require isAdmin() (users/{uid}.role == 'admin'), NEVER just "request.auth != null".
+    // Now that guests can sign up, "any signed-in user" would include every guest.
+  }
+}

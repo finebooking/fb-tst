@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+:root{--bg:#f6f7fb;--card:#fff;--text:#182033;--soft:#778096;--line:#e8eaf1;--pink:#ec1683;--pink-d:#c90d6d;--pink-s:#fff0f7;--navy:#171b32;--ok:#159b70;--warn:#d88a18;--r:18px}
+*{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em}a{color:var(--pink-d)}
+.shell{min-height:100vh}.sidebar{background:linear-gradient(180deg,#191d36,#222743);color:#fff;width:258px;padding:25px 16px;box-shadow:8px 0 30px #171b3210}.brand{font:800 24px 'Plus Jakarta Sans';color:#ff4ba5;padding:8px 12px 30px}.brand small{display:block;color:#aeb5ca;font:500 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;margin-top:7px}.sidebar nav{display:grid;gap:6px}.sidebar nav a{display:flex;align-items:center;color:#b8bfd1;text-decoration:none;padding:12px 14px;border-radius:12px;font-weight:600;transition:.2s}.sidebar nav a:hover,.sidebar nav a.active{background:linear-gradient(100deg,#ed1685,#c90d6d);color:#fff;box-shadow:0 8px 20px #ed168544}.sidebar .btn{width:100%;margin-top:28px;color:#cbd0df;border-color:#ffffff25}.main{min-width:0}.topbar{height:78px;background:#ffffffed;border-bottom:1px solid var(--line);padding:0 32px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.topbar h1{font-size:19px;margin:0}.who{margin-left:auto;color:var(--soft);font-size:13px;font-weight:600}.menu-btn{border:0;background:#f4f5fa;border-radius:10px;padding:9px 12px;color:var(--text)}#content{padding:30px;max-width:1500px;margin:auto}.card{border:1px solid #e9ebf2;border-radius:18px;box-shadow:0 5px 22px #20274708;padding:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin-bottom:22px}.stat{position:relative;overflow:hidden;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:7px}.stat:after{content:'';position:absolute;width:85px;height:85px;border-radius:50%;background:#ec16830b;right:-22px;top:-22px}.stat b{font:800 27px 'Plus Jakarta Sans';color:#20263e}.stat span{font-size:13px;color:var(--soft);font-weight:600}.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px}.card h2{font-size:16px;margin:0 0 18px}.list-plain{padding:0;margin:0;list-style:none}.list-plain li{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.list-plain li:last-child{border:0}.acts{display:flex;flex-wrap:wrap;gap:10px}.btn{border-radius:11px;background:var(--pink);box-shadow:0 6px 15px #ec16882a}.btn:hover{background:var(--pink-d)}input,select,textarea{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;font:inherit}.scrim{background:#11182c88}.badge{border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;background:#fff0f7;color:#c90d6d}
+@media(max-width:760px){.sidebar{position:fixed;z-index:20;left:-280px;top:0;bottom:0;transition:left .25s}.nav-open .sidebar{left:0}.topbar{height:66px;padding:0 16px}.topbar h1{font-size:16px}#content{padding:18px 14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:16px;min-height:105px}.stat b{font-size:23px}.who{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ===== DASHBOARD LOOK v2: role banner, icon nav, icon stat cards, status pills =====
+   To add a real photo to a banner, set --banner-photo to url("YOUR_PHOTO_LINK") for that role below. */
+body[data-section=hotels]{--banner-photo:none;--banner-a:#191d36;--banner-b:#7b1659;--banner-sub:"Manage your hotel with ease"}
+body[data-section=airbnb]{--banner-photo:none;--banner-a:#241a2e;--banner-b:#b3226d;--banner-sub:"Manage your Airbnb properties"}
+body[data-section=restaurants]{--banner-photo:none;--banner-a:#2b1a1f;--banner-b:#c0392b;--banner-sub:"Manage reservations and customers"}
+body[data-section=businesses]{--banner-photo:none;--banner-a:#191d36;--banner-b:#9a1f6e;--banner-sub:"Manage your business listing"}
+body[data-section=admin]{--banner-photo:none;--banner-a:#171b32;--banner-b:#5b2a86;--banner-sub:"Platform control centre"}
+.topbar{position:relative;height:128px;border:0;padding:0 32px;color:#fff;background:linear-gradient(90deg,rgba(23,27,50,.92),rgba(23,27,50,.35)),var(--banner-photo,none),linear-gradient(110deg,var(--banner-a,#191d36),var(--banner-b,#ec1683));background-size:cover;background-position:center}
+.topbar h1{font-size:27px;color:#fff;line-height:1.15}
+.topbar h1::after{content:var(--banner-sub,"");display:block;font:500 14px 'DM Sans',sans-serif;opacity:.85;margin-top:6px}
+.topbar .who{color:#fff;background:#ffffff22;padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px)}
+.menu-btn{background:#ffffff26;color:#fff}
+.sidebar{display:flex;flex-direction:column}
+.sidebar .btn{margin-top:auto;background:transparent;box-shadow:none}
+.sidebar nav a::before,#navLinks a::before{content:attr(data-i);width:28px;font-size:16px;filter:saturate(.9)}
+#content{margin-top:-22px;position:relative}
+.stat{min-height:135px;padding-top:72px;justify-content:flex-end}
+.stat::before{content:attr(data-i);position:absolute;left:20px;top:18px;width:42px;height:42px;border-radius:13px;background:var(--pink-s);display:flex;align-items:center;justify-content:center;font-size:20px}
+.stat b{font-size:26px}
+.card{transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 12px 30px #20274714}
+.badge.confirmed,.badge.paid,.badge.completed,.badge.approved,.badge.available,.badge.active{background:#e6f7f0;color:#159b70}
+.badge.pending,.badge.new{background:#e8f0ff;color:#2f6fed}
+.badge.cancelled,.badge.declined,.badge.rejected,.badge.unpaid,.badge.suspended{background:#ffe9ec;color:#d92d4a}
+.badge.occupied,.badge.blocked{background:#fff4e0;color:#b86e00}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid var(--line);font-size:14px}tr:last-child td{border-bottom:0}
+@media(max-width:760px){.topbar{height:104px;padding:0 16px}.topbar h1{font-size:19px}.topbar h1::after{font-size:12px}.stat{min-height:118px;padding-top:66px}.topbar .who{display:none}}
+#navLinks a{color:#c4cade;display:flex;align-items:center;padding:12px 14px;border-radius:12px;font-weight:600;transition:.2s}
+#navLinks a:hover{background:#ffffff14;color:#fff}
+#navLinks a.active{background:linear-gradient(100deg,#ed1685,#c90d6d);color:#fff;box-shadow:0 8px 20px #ed168544}
+.bars{display:flex;align-items:flex-end;gap:12px;height:190px;padding-top:6px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.bar i{display:block;width:100%;max-width:44px;border-radius:9px 9px 4px 4px;background:linear-gradient(#ff5db1,#ec1683)}
+.bar b{font-size:12px;color:var(--navy)}.bar span{font-size:11px;color:var(--soft)}
+#trendCard{margin-bottom:18px}
+.list-plain li[data-av]{position:relative;padding-left:54px;min-height:62px}
+.list-plain li[data-av]::before{content:attr(data-av);position:absolute;left:0;top:12px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ec1683,#7a1fa2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}

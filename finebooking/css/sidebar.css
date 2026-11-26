@@ -1,0 +1,9 @@
+.shell{display:flex;min-height:100vh}
+.sidebar{width:240px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh}
+.brand{font:700 20px Poppins,sans-serif;color:var(--pink)}
+.brand small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
+#navLinks{display:flex;flex-direction:column;gap:2px;flex:1}
+#navLinks a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:500}
+#navLinks a:hover{background:var(--bg)}
+#navLinks a.active{background:var(--pink-s);color:var(--pink-d)}
+.scrim{display:none}

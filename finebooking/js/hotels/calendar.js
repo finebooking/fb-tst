@@ -1,0 +1,1 @@
+startPage('hotels','calendar','Calendar').then(ctx => calendarView({content:document.getElementById('content'), ctx, capacityOf:async () => (await myDocs('rooms', ctx)).filter(r => r.status !== 'blocked' && r.status !== 'maintenance').length}));

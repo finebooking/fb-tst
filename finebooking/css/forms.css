@@ -1,0 +1,10 @@
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth .card{width:100%;max-width:420px}
+.auth h1{font-size:24px}
+.auth .sub{color:var(--soft);margin:0 0 18px}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:16px Inter,sans-serif;background:#fff}
+.msg{margin-top:12px;font-size:14px;color:var(--pink-d)}
+.msg.ok{color:var(--ok)}
+.auth .btn{width:100%;margin-top:16px}
+.alt{text-align:center;margin-top:14px;font-size:14px;color:var(--soft)}

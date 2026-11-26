@@ -1,0 +1,3735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine Booking UG — Hotels, Airbnbs and Accomodation across Uganda</title><link rel="icon" href="F7E7DAEF-5F48-451D-A307-8A3EBAB4E401.png">
+<meta name="description" content="Find hotels, guesthouses, motels, Airbnbs and restaurants across Uganda. No accounts, no booking fees — message or book directly with the host.">
+<meta property="og:title" content="Fine Booking UG — Stays across Uganda">
+<meta property="og:description" content="Find hotels, guesthouses, motels, Airbnbs and restaurants across Uganda. No accounts, no booking fees.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=70&auto=format">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E0475A">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Fine Booking UG",
+  "alternateName": ["Fine Booking", "FineBooking UG"],
+  "url": "https://finebooking.netlify.app/"
+}
+</script>
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fine Booking">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://pub-2495dd80d6a941a9b4977311542572d2.r2.dev">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<!-- Google Analytics (GA4) / Firebase Analytics — same measurement ID powers both -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GJRD272XXH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GJRD272XXH');
+</script>
+
+<!-- Firebase — replace firebaseConfig further down (search FIREBASE_CONFIG) with your own project's config from console.firebase.google.com -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#FAF8F5;
+    --text:#221D17;
+    --text-soft:#6B6259;
+    --border:#E8E3DB;
+    --accent:#E0475A;
+    --accent-dark:#C22F42;
+    --accent-soft:#FDEBEE;
+    --gold:#C89B3C;
+    --radius:14px;
+    --radius-lg:20px;
+    --shadow:0 1px 3px rgba(34,29,23,0.06), 0 1px 2px rgba(34,29,23,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    width:100%;
+  }
+  h1,h2,h3,h4{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    border-bottom:1px solid var(--border);
+    position:sticky;top:0;background:rgba(255,255,255,0.96);
+    backdrop-filter:blur(6px);
+    z-index:50;
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1160px;margin:0 auto;gap:20px;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;font-family:'Pacifico',cursive;font-weight:400;font-size:26px;color:var(--accent-dark);letter-spacing:0.01em;}
+  nav.primary{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:var(--text-soft);}
+  nav.primary a:hover{color:var(--text);}
+  .host-cta{
+    background:var(--accent);color:#fff;padding:9px 18px;border-radius:999px;
+    font-size:14px;font-weight:600;border:none;
+  }
+  .host-cta:hover{background:var(--accent-dark);}
+
+  /* ---------- Hero / search (pill style) ---------- */
+  .hero{background:#fff;border-bottom:1px solid var(--border);padding:18px 0 6px;}
+  .hero-inner{max-width:1160px;margin:0 auto;padding:0 24px;}
+  .search-pill{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:999px;
+    box-shadow:var(--shadow);padding:14px 22px;display:flex;align-items:center;gap:10px;
+    cursor:pointer;max-width:520px;margin:0 auto 18px;
+  }
+  .search-pill .icon{color:var(--accent);font-size:16px;}
+  .search-pill span{font-weight:600;font-size:14.5px;color:var(--text);}
+  .search-panel{
+    display:none;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);padding:20px;max-width:560px;margin:0 auto 22px;
+  }
+  .search-panel.open{display:block;}
+  .icon-tabs{display:flex;gap:8px;overflow-x:auto;padding:0 0 16px;scrollbar-width:none;}
+  .category-row{max-width:620px;margin:0 auto 20px;justify-content:center;padding:0 4px 4px;}
+  @media (max-width:720px){ .category-row{justify-content:flex-start;max-width:100%;} }
+  .icon-tabs::-webkit-scrollbar{display:none;}
+  .icon-tab{
+    flex-shrink:0;display:flex;align-items:center;gap:7px;border:1px solid var(--border);
+    background:#fff;color:var(--text-soft);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;
+  }
+  .icon-tab.active{border-color:var(--text);color:var(--text);background:var(--bg-soft);}
+  .icon-tab:hover:not(.active){border-color:var(--accent);color:var(--accent-dark);}
+  .search-row{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .field{flex:1;min-width:150px;position:relative;}
+  .field label{display:block;font-size:11.5px;font-weight:600;color:var(--text-soft);margin-bottom:5px;}
+  .field input[type=text],.field input[type=number]{
+    width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 11px;
+    font-size:16px;font-family:inherit;color:var(--text);
+  }
+  .autocomplete-list{
+    background:#fff;border:1px solid var(--border);border-radius:10px;
+    margin-top:6px;max-height:210px;overflow-y:auto;display:none;
+  }
+  .autocomplete-list div{padding:9px 12px;font-size:14px;cursor:pointer;}
+  .autocomplete-list div:hover{background:var(--bg-soft);}
+  .load-more-btn{padding:12px 28px;border-radius:999px;font-weight:600;font-size:14px;}
+    .install-banner{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom, 0px));z-index:60;max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 12px;display:flex;align-items:center;gap:10px;}
+  .install-logo{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;}
+  .install-text{flex:1;min-width:0;display:flex;flex-direction:column;font-size:12.5px;color:var(--text-soft);line-height:1.3;}
+  .install-text b{font-size:14px;color:var(--text);}
+  .install-go{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px;cursor:pointer;}
+  .install-close{background:none;border:none;font-size:22px;line-height:1;color:var(--text-soft);cursor:pointer;padding:0 4px;}
+  @media (min-width:861px){ .install-banner{bottom:20px;} }
+  .host-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px;}
+  .host-photo-item{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--bg-soft);border:1px solid var(--border);}
+  .host-photo-item img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+  .host-photo-item button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1;cursor:pointer;}
+  .sub-photos{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;}
+  .sub-photos img{width:64px;height:64px;object-fit:cover;object-position:center;border-radius:8px;background:var(--bg-soft);}
+  .price-range-row{display:flex;align-items:center;gap:10px;}
+  .price-range-row input[type=range]{flex:1;accent-color:var(--accent);}
+  .price-range-label{font-size:13px;color:var(--text-soft);white-space:nowrap;min-width:120px;text-align:right;}
+  .search-actions{display:flex;gap:10px;align-items:center;}
+  .btn-primary{
+    background:var(--accent);color:#fff;border:none;border-radius:10px;
+    padding:10px 18px;font-weight:600;font-size:14px;
+  }
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-ghost{
+    background:transparent;border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:500;
+    display:flex;align-items:center;gap:6px;
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-dark);}
+
+  /* ---------- Category chips ---------- */
+  .chips{display:flex;gap:10px;padding:22px 0 6px;flex-wrap:wrap;}
+  .chip{
+    border:1px solid var(--border);background:#fff;color:var(--text-soft);
+    border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:500;
+  }
+  .chip.active{background:var(--text);color:#fff;border-color:var(--text);}
+  .chip:hover:not(.active){border-color:var(--accent);color:var(--accent-dark);}
+
+  /* ---------- Listings grid ---------- */
+  .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 16px;}
+  .section-title h2{font-size:19px;}
+  .section-title a.see-all{font-size:13.5px;color:var(--text-soft);font-weight:600;}
+  .section-title a.see-all:hover{color:var(--accent-dark);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px;padding-bottom:12px;}
+  .row-scroll{display:flex;gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory;}
+  .row-scroll::-webkit-scrollbar{height:6px;}
+  .row-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px;}
+  .row-scroll .card{flex:0 0 220px;scroll-snap-align:start;}
+  .card{cursor:pointer;position:relative;}
+  .card-img{
+    aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;position:relative;background:var(--bg-soft);
+  }
+  .card-img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease;}
+  .card:hover .card-img img{transform:scale(1.045);}
+  .badge{
+    position:absolute;top:10px;left:10px;background:#fff;
+    padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--text);
+    box-shadow:0 1px 3px rgba(0,0,0,0.12);
+  }
+  .badge.sponsored{background:var(--gold);color:#fff;}
+  .save-btn{
+    position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;
+    background:rgba(0,0,0,0.05);border:none;display:flex;align-items:center;justify-content:center;
+    font-size:16px;color:#fff;
+  }
+  .save-btn.saved{color:var(--accent);}
+  .card-body{padding-top:10px;}
+  .card-top-row{display:flex;justify-content:space-between;gap:8px;}
+  .card-name{font-weight:600;font-size:14.5px;}
+  .card-loc{font-size:13px;color:var(--text-soft);margin-top:2px;}
+  .card-rating{font-size:13px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:3px;}
+  .card-price-line{font-size:13.8px;margin-top:4px;}
+  .card-price-line b{font-weight:600;}
+  .card-price-line span{color:var(--text-soft);font-weight:400;}
+  .no-results{padding:50px 0;text-align:center;color:var(--text-soft);font-size:14.5px;}
+
+  /* ---------- Bottom mobile nav ---------- */
+  .bottom-nav{
+    position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);
+    display:flex;justify-content:space-around;padding:10px 0 8px;z-index:60;
+  }
+  .bottom-nav .nav-item{
+    display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;
+    color:var(--text-soft);font-weight:600;background:none;border:none;
+  }
+  .bottom-nav .nav-item.active{color:var(--accent);}
+  .bottom-nav .nav-item .ic{font-size:19px;}
+  body{padding-bottom:64px;}
+  @media (min-width:861px){
+    .bottom-nav{display:none;}
+    body{padding-bottom:0;}
+  }
+
+  /* ---------- How it works ---------- */
+  .how{background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:52px 0;margin-top:44px;}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px;}
+  .how-step{display:flex;gap:14px;}
+  .how-num{
+    width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0;
+  }
+  .how-step h3{font-size:15.5px;margin-bottom:5px;}
+  .how-step p{font-size:13.8px;color:var(--text-soft);margin:0;}
+
+  /* ---------- Why local ---------- */
+  .why{padding:52px 0;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .why h2{font-size:24px;max-width:380px;}
+  .why p{color:var(--text-soft);font-size:14.8px;margin-top:14px;max-width:420px;}
+  .why-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .stat{border:1px solid var(--border);border-radius:var(--radius);padding:18px;}
+  .stat b{display:block;font-family:'Poppins';font-size:22px;color:var(--accent-dark);}
+  .stat span{font-size:12.8px;color:var(--text-soft);}
+
+  /* ---------- Partners ---------- */
+  .partners{padding:20px 0 52px;}
+
+  footer.site{border-top:1px solid var(--border);padding:40px 0;background:var(--bg-soft);}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;}
+  .footer-grid h4{font-size:13.5px;margin-bottom:12px;}
+  .footer-grid a,.footer-grid p{font-size:13.5px;color:var(--text-soft);display:block;margin-bottom:8px;}
+  .footer-grid a:hover{color:var(--accent-dark);}
+  .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* ---------- Views ---------- */
+  .view{display:none;}
+  .view.active{display:block;}
+  #view-home.active{display:block;}
+
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--text);
+    margin:18px 0;background:#fff;border:1px solid var(--border);border-radius:999px;
+    padding:9px 16px;box-shadow:var(--shadow);
+  }
+  .back-link:hover{border-color:var(--accent);color:var(--accent-dark);}
+  .back-link:active{transform:scale(0.97);}
+
+  /* Listing detail */
+  .gallery{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:26px;height:340px;cursor:pointer;}
+  .gallery img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+  .gallery-side{display:grid;grid-template-rows:1fr 1fr;gap:8px;}
+  .gallery-side.quad{grid-template-rows:1fr 1fr;grid-template-columns:1fr 1fr;}
+  .gallery-thumb{position:relative;overflow:hidden;}
+  .gallery-more-badge{position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;}
+  @media (max-width:720px){ .gallery{height:240px;} }
+  /* Swipeable photo slider — replaces the hero+thumbnail gallery above on listing detail pages */
+  .slider-wrap{position:relative;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:26px;height:340px;background:#f2f2f2;}
+  .photo-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .photo-slider::-webkit-scrollbar{display:none;}
+  .photo-slide{flex:0 0 100%;scroll-snap-align:start;height:100%;cursor:pointer;}
+  .photo-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+  .slider-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88);border:none;color:#222;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.22);}
+  .slider-prev{left:12px;} .slider-next{right:12px;}
+  .slider-counter{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12.5px;padding:4px 10px;border-radius:20px;}
+  @media (max-width:720px){ .slider-wrap{height:240px;} .slider-nav{display:none;} }
+  .lightbox{position:fixed;inset:0;background:rgba(10,10,10,.94);z-index:300;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .lightbox img{max-width:92vw;max-height:78vh;object-fit:contain;border-radius:8px;}
+  .lightbox-close{position:absolute;top:18px;right:20px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;line-height:1;}
+  .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:none;color:#fff;font-size:26px;width:46px;height:46px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .lightbox-prev{left:14px;}
+  .lightbox-next{right:14px;}
+  .lightbox-counter{color:#fff;font-size:13.5px;margin-top:14px;opacity:.85;}
+  .detail-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start;}
+  .detail-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:16px;}
+  .detail-head h1{font-size:26px;}
+  .detail-loc{color:var(--text-soft);font-size:14.5px;margin-top:6px;}
+  .verified-tag{display:inline-flex;align-items:center;gap:5px;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;margin-top:10px;}
+  .detail-section{border-top:1px solid var(--border);padding:22px 0;}
+  .detail-section h3{font-size:16px;margin-bottom:10px;}
+  .detail-section p{color:var(--text-soft);font-size:14.5px;}
+  .room-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .room-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .15s;}
+  .room-card.selected{border-color:var(--accent);border-width:2px;}
+  .room-card-img{height:130px;background:#f2f2f2;}
+  .room-card-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+  .room-card-body{padding:10px 12px 12px;}
+  .room-card-name{font-weight:600;font-size:14.5px;}
+  .room-card-cap{font-size:12.5px;color:var(--text-soft);margin-top:2px;}
+  .room-card-price{font-weight:600;font-size:14.5px;margin-top:6px;}
+  @media (max-width:520px){ .room-grid{grid-template-columns:1fr 1fr;gap:10px;} .room-card-img{height:100px;} }
+  .amenity-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .amenity{font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .amenity::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .map-embed{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);margin-top:12px;}
+  .map-embed iframe{width:100%;height:220px;border:0;display:block;}
+  .directions-row{display:flex;gap:10px;margin-top:10px;}
+
+  .booking-box{
+    border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;
+    box-shadow:var(--shadow);position:sticky;top:96px;
+  }
+  .booking-box .price-line{font-size:20px;font-weight:600;font-family:'Poppins';margin-bottom:14px;}
+  .booking-box .price-line span{font-weight:400;font-size:13.5px;color:var(--text-soft);}
+  .response-note{font-size:12.8px;color:var(--text-soft);margin-top:12px;text-align:center;}
+
+  /* Booking form view */
+  .form-wrap{max-width:640px;margin:0 auto;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-grid .full{grid-column:1/-1;}
+  .form-field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
+  .form-field input,.form-field select,.form-field textarea{
+    width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;
+    font-size:16px;font-family:inherit;
+  }
+  .form-field textarea{resize:vertical;min-height:70px;}
+  .summary-box{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;margin:20px 0;font-size:14px;
+  }
+  .summary-box div{display:flex;justify-content:space-between;padding:4px 0;color:var(--text-soft);}
+  .summary-box div b{color:var(--text);font-weight:600;}
+  .honeypot{position:absolute;left:-9999px;opacity:0;height:0;}
+
+  .confirm-box{max-width:520px;margin:60px auto;text-align:center;}
+  .confirm-icon{
+    width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);
+    display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;
+  }
+  .ref-code{
+    display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--border);
+    border-radius:10px;font-family:'Poppins';font-weight:600;letter-spacing:0.03em;
+  }
+
+  .terms-wrap{max-width:640px;margin:40px auto 70px;}
+  .terms-wrap h1{font-size:24px;margin-bottom:18px;}
+  .terms-wrap h3{font-size:15.5px;margin:22px 0 6px;}
+  .terms-wrap p{font-size:14.5px;color:var(--text-soft);}
+
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;gap:28px;}
+    .how-grid{grid-template-columns:1fr;}
+    .why{grid-template-columns:1fr;}
+    .detail-grid{grid-template-columns:1fr;}
+    .booking-box{position:static;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .gallery{grid-template-columns:1fr;}
+    .gallery-side{grid-template-columns:1fr 1fr;grid-template-rows:none;}
+    .form-grid{grid-template-columns:1fr;}
+    nav.primary{display:none;}
+  }
+
+  /* ---------- Small phone screens ---------- */
+  @media (max-width:480px){
+    .wrap{padding:0 16px;}
+    .hero-inner{padding:0 16px;}
+    .header-inner{padding:12px 16px;}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .row-scroll .card{flex:0 0 160px;}
+    .search-pill{padding:12px 16px;max-width:100%;}
+    .search-panel{padding:16px;max-width:100%;}
+    .hero h1{font-size:24px;}
+    .detail-head h1{font-size:21px;}
+    .gallery{gap:6px;margin-bottom:18px;}
+    .card-name{font-size:13px;}
+    .card-price-line{font-size:12.5px;}
+    .card-loc{font-size:11.5px;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:20px;}
+    .amenity-grid{grid-template-columns:1fr;}
+    .form-grid{gap:10px;}
+  }
+
+  /* =====================================================================
+     VISUAL POLISH (CSS only: no logic changed)
+     ===================================================================== */
+  :root{
+    --navy:#171B32;
+    --bg-soft:#F7F6F3;
+    --border:#E9E6E0;
+    --radius:16px;
+    --radius-lg:22px;
+    --shadow:0 2px 10px rgba(23,27,50,.07);
+    --shadow-lift:0 10px 30px rgba(23,27,50,.12);
+  }
+  body{font-size:15px;color:#1B1F33;}
+  h1,h2,h3,h4{letter-spacing:-.02em;}
+
+  /* Header */
+  header.site{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border);}
+  .header-inner{padding:14px 24px;}
+  .logo{font-size:28px;color:var(--accent);}
+  nav.primary{gap:6px;}
+  nav.primary a{padding:8px 14px;border-radius:999px;transition:background .15s,color .15s;}
+  nav.primary a:hover{background:var(--bg-soft);color:var(--text);}
+  .host-cta{padding:10px 20px;box-shadow:0 4px 12px rgba(224,71,90,.28);transition:transform .15s,box-shadow .15s,background .15s;}
+  .host-cta:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(224,71,90,.34);}
+  .host-cta:active{transform:scale(.97);}
+
+  /* Hero */
+  .hero{padding:34px 0 10px;border-bottom:none;background:#fff;}
+  .hero-title{font-size:clamp(28px,5.2vw,44px);line-height:1.1;text-align:center;max-width:640px;margin:0 auto 10px;color:var(--navy);font-weight:700;letter-spacing:-.03em;}
+  .hero-sub{text-align:center;color:var(--text-soft);font-size:15.5px;max-width:480px;margin:0 auto 24px;}
+  .search-pill{max-width:560px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow-lift);padding:16px 24px;margin-bottom:22px;transition:box-shadow .2s,transform .2s;}
+  .search-pill:hover{box-shadow:0 14px 34px rgba(23,27,50,.16);}
+  .search-pill .icon{font-size:20px;}
+  .search-pill span{font-size:15px;color:var(--text-soft);font-weight:500;}
+  .search-panel{box-shadow:var(--shadow-lift);border-radius:var(--radius-lg);padding:22px;}
+
+  /* Category tabs */
+  .category-row{max-width:760px;gap:8px;}
+  .icon-tab{padding:10px 18px;font-size:14px;border-color:var(--border);color:#4A5068;transition:background .15s,border-color .15s,color .15s;}
+  .icon-tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .icon-tab:hover:not(.active){background:var(--bg-soft);border-color:#D8D3CB;color:var(--text);}
+
+  /* Buttons */
+  .btn-primary{border-radius:12px;padding:12px 20px;box-shadow:0 3px 10px rgba(224,71,90,.25);transition:background .15s,transform .15s;}
+  .btn-primary:active{transform:scale(.98);}
+  .btn-ghost{border-radius:12px;padding:12px 16px;}
+
+  /* Section headings */
+  .section-title{margin:36px 0 18px;}
+  .section-title h2{font-size:22px;color:var(--navy);}
+  .section-title span{font-size:13.5px;color:var(--text-soft);}
+
+  /* Cards */
+  .grid{gap:28px 22px;}
+  .row-scroll{gap:20px;padding-bottom:18px;}
+  .row-scroll .card{flex:0 0 250px;}
+  .card-img{border-radius:var(--radius);box-shadow:0 1px 4px rgba(23,27,50,.08);}
+  .card-img::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(0,0,0,.18),transparent);pointer-events:none;}
+  .card:hover .card-img img{transform:scale(1.03);}
+  .badge{top:12px;left:12px;font-size:12px;padding:5px 11px;box-shadow:0 2px 6px rgba(0,0,0,.14);z-index:1;}
+  .save-btn{top:10px;right:10px;width:34px;height:34px;background:rgba(255,255,255,.92);color:#3A3F55;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:1;font-size:17px;transition:transform .15s;}
+  .save-btn:active{transform:scale(.88);}
+  .save-btn.saved{color:var(--accent);}
+  .card-body{padding-top:12px;}
+  .card-name{font-size:15px;line-height:1.3;color:var(--navy);}
+  .card-loc{font-size:13px;margin-top:3px;}
+  .card-rating{background:var(--bg-soft);border-radius:999px;padding:2px 8px;font-size:12.5px;align-self:flex-start;}
+  .card-price-line{margin-top:6px;font-size:14px;}
+  .card-price-line b{color:var(--navy);}
+
+  /* Load more */
+  .load-more-btn{border:1px solid var(--navy);background:#fff;color:var(--navy);transition:background .15s,color .15s;}
+  .load-more-btn:hover{background:var(--navy);color:#fff;}
+
+  /* How it works */
+  .how{background:var(--bg-soft);border:none;padding:64px 0;margin-top:56px;}
+  .how h2{color:var(--navy);}
+  .how-grid{gap:20px;}
+  .how-step{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+  .how-num{background:var(--navy);width:36px;height:36px;}
+  .how-step h3{font-size:16.5px;}
+
+  /* Why local */
+  .why{padding:64px 0;}
+  .why h2{font-size:28px;line-height:1.2;color:var(--navy);}
+  .stat{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+  .stat b{font-size:24px;}
+
+  /* Footer */
+  footer.site{background:var(--navy);border-top:none;color:#fff;padding:52px 0 30px;}
+  footer.site .logo{color:#fff;}
+  .footer-grid h4{color:#fff;font-size:14px;}
+  .footer-grid a,.footer-grid p{color:rgba(255,255,255,.68);}
+  .footer-grid a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.6);}
+
+  /* Listing detail */
+  .back-link{box-shadow:none;}
+  .slider-wrap,.gallery{border-radius:var(--radius-lg);}
+  .slider-nav{width:40px;height:40px;transition:transform .15s;}
+  .slider-nav:hover{transform:translateY(-50%) scale(1.06);}
+  .detail-head h1{font-size:28px;color:var(--navy);}
+  .verified-tag{background:var(--accent-soft);}
+  .detail-section{padding:26px 0;}
+  .detail-section h3{font-size:17px;color:var(--navy);}
+  .room-card{border-radius:var(--radius);transition:border-color .15s,box-shadow .15s;}
+  .room-card:hover{box-shadow:var(--shadow);}
+  .room-card.selected{box-shadow:0 0 0 3px var(--accent-soft);}
+  .booking-box{border-radius:var(--radius-lg);box-shadow:var(--shadow-lift);padding:24px;}
+  .booking-box .price-line{font-size:22px;color:var(--navy);}
+  .summary-box{border-radius:var(--radius);}
+
+  /* Forms */
+  .form-field input,.form-field select,.form-field textarea,
+  .field input[type=text],.field input[type=number]{border-radius:12px;transition:border-color .15s,box-shadow .15s;}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus,
+  .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+
+  /* Bottom nav (phones) */
+  .bottom-nav{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));}
+  .bottom-nav .nav-item{padding:2px 18px;}
+  .bottom-nav .nav-item.active{color:var(--accent);}
+
+  /* Phones */
+  @media (max-width:480px){
+    .hero{padding:22px 0 6px;}
+    .hero-title{font-size:27px;padding:0 4px;}
+    .hero-sub{font-size:14.5px;margin-bottom:18px;}
+    .grid{gap:22px 12px;}
+    .row-scroll .card{flex:0 0 170px;}
+    .section-title h2{font-size:19px;}
+    .how{padding:44px 0;} .why{padding:44px 0;}
+    .why h2{font-size:23px;}
+    .detail-head h1{font-size:23px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important;}
+    .card:hover .card-img img{transform:none;}
+  }
+
+  /* =====================================================================
+     BRAND LOOK (pink + navy, photo hero, search bar, category tiles)
+     To use your own hero photo, set --hero-photo below to url("YOUR_PHOTO_LINK")
+     ===================================================================== */
+  :root{
+    --accent:#EC1683; --accent-dark:#C90D6D; --accent-soft:#FFF0F7;
+    --hero-photo:none;
+  }
+  .logo{color:var(--accent);}
+  .header-inner{flex-wrap:nowrap;}
+  nav.primary{flex:1;justify-content:center;gap:4px;}
+  nav.primary a{font-size:14.5px;font-weight:600;color:#2A2F45;}
+  nav.primary a.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0;}
+  .header-actions{display:flex;align-items:center;gap:10px;}
+  .icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:18px;color:#2A2F45;display:flex;align-items:center;justify-content:center;}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .host-cta{box-shadow:0 4px 12px rgba(236,22,131,.3);white-space:nowrap;}
+
+  /* Hero with photo */
+  .hero{
+    background:
+      linear-gradient(180deg,rgba(20,8,48,.50) 0%,rgba(20,8,48,.30) 55%,rgba(20,8,48,.72) 100%),
+      var(--hero-photo),
+      linear-gradient(135deg,#2B1060 0%,#7A1FA2 38%,#EC1683 72%,#FF8A5B 100%);
+    background-size:cover;background-position:center;
+    padding:56px 0 34px;min-height:480px;
+  }
+  .hero-inner{display:flex;flex-direction:column;}
+  .hero-title{order:1;color:#fff;text-align:left;max-width:760px;margin:0 0 12px;font-size:clamp(30px,5vw,50px);text-shadow:0 2px 18px rgba(0,0,0,.35);}
+  .hero-sub{order:2;color:rgba(255,255,255,.92);text-align:left;max-width:560px;margin:0 0 26px;font-size:17px;}
+  .search-pill{display:none;}
+
+  /* Search bar (always visible) */
+  .search-panel{order:3;display:flex;align-items:center;gap:10px;max-width:1020px;margin:0 0 22px;padding:8px 8px 8px 22px;border-radius:999px;border:none;box-shadow:0 12px 34px rgba(0,0,0,.28);}
+  .search-panel .search-row{margin:0;flex:1;min-width:0;}
+  .search-panel .search-row:nth-child(2){flex:0 0 270px;padding-right:10px;}
+  .search-panel .search-row:nth-child(2) input[type=range]{width:100%;}
+  .search-panel .field{min-width:0;}
+  .search-panel .field label{display:none;}
+  .search-panel .field input[type=text]{border:none;padding:10px 4px;font-size:16px;background:transparent;}
+  .search-panel .field input:focus{box-shadow:none;}
+  .search-panel .search-row label{font-size:11px;margin:0 0 2px;}
+  .search-actions{flex:0 0 auto;}
+  .search-actions .btn-primary{flex:none !important;padding:14px 30px;border-radius:999px;font-size:15px;}
+  .search-actions .btn-ghost{border-radius:999px;border-color:var(--border);}
+  .autocomplete-list{position:absolute;left:-22px;right:-8px;top:100%;margin-top:14px;z-index:40;box-shadow:0 14px 34px rgba(0,0,0,.2);border:none;border-radius:16px;}
+
+  /* Category tiles */
+  .category-row{order:4;max-width:none;margin:0;justify-content:flex-start;gap:12px;padding:4px 2px 6px;}
+  .icon-tab{flex-direction:column;justify-content:center;gap:6px;min-width:104px;padding:16px 12px;border:none;border-radius:16px;background:#fff;color:#2A2F45;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .icon-tab .ic{font-size:26px;line-height:1;}
+  .icon-tab:hover:not(.active){background:#fff;transform:translateY(-2px);color:var(--accent-dark);}
+  .icon-tab.active{background:var(--accent);color:#fff;border:none;}
+  .chip.active,.how-num{background:var(--accent);}
+
+  @media (max-width:860px){
+    .search-panel{flex-wrap:wrap;border-radius:22px;padding:12px;}
+    .search-panel .search-row,.search-panel .search-row:nth-child(2){flex:1 1 100%;}
+    .search-panel .field input[type=text]{padding:10px 8px;}
+    .search-actions{flex:1 1 100%;display:flex;}
+    .search-actions .btn-primary{flex:1 !important;}
+    .autocomplete-list{left:0;right:0;}
+  }
+  @media (max-width:480px){
+    .hero{padding:30px 0 22px;min-height:0;}
+    .hero-title{font-size:27px;} .hero-sub{font-size:15px;margin-bottom:18px;}
+    .icon-tab{min-width:92px;padding:13px 10px;}
+    .host-cta{padding:9px 14px;font-size:13px;}
+    .icon-btn{width:36px;height:36px;}
+  }
+
+  .logo{white-space:nowrap;}
+  @media (max-width:480px){
+    .logo{font-size:23px;}
+    .hero-title{padding:0 !important;margin-bottom:8px;}
+    .hero-sub{margin:0 0 16px !important;}
+    .search-panel{margin-bottom:16px;}
+    .category-row{padding-left:0;}
+  }
+
+  /* Accounts */
+  .auth-card{max-width:420px;margin:36px auto;background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 14px 40px rgba(23,27,50,.10)}
+  .auth-card h2{font-size:24px;margin:0 0 4px;color:#171B32}.auth-card .sub{color:var(--text-soft);font-size:14px;margin:0 0 18px}
+  .auth-tabs{display:flex;background:var(--bg-soft);border-radius:12px;padding:4px;margin-bottom:18px}
+  .auth-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:600;color:#4A5068;font-size:14px}
+  .auth-tabs button.on{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .auth-card label{display:block;font-size:12.5px;font-weight:600;margin:12px 0 5px;color:#4A5068}
+  .auth-card input{width:100%;border:1px solid var(--border);border-radius:12px;padding:13px 14px;font-size:16px}
+  .auth-card input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .auth-card .btn-primary{width:100%;margin-top:18px;padding:14px}
+  .auth-or{text-align:center;color:var(--text-soft);font-size:12.5px;margin:16px 0}
+  .btn-google{width:100%;border:1px solid var(--border);background:#fff;border-radius:12px;padding:13px;font-weight:600;font-size:14.5px}
+  .auth-msg{font-size:13.5px;margin-top:12px;min-height:18px;color:#C0334B}.auth-msg.ok{color:#159B70}
+  .auth-link{background:none;border:0;color:var(--accent);font-weight:600;font-size:13.5px;margin-top:12px;padding:0}
+  .acct-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .acct-av{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:700 22px Poppins,sans-serif}
+  .acct-head b{font-size:18px;display:block;color:#171B32}.acct-head span{font-size:13.5px;color:var(--text-soft)}
+  .acct-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .bk-item{border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;background:#fff}
+  .bk-item:hover{box-shadow:0 6px 18px rgba(23,27,50,.08)}.bk-item b{font-size:15px;color:#171B32}.bk-item small{display:block;color:var(--text-soft);font-size:12.5px;margin-top:3px}
+
+  @media (max-width:560px){ .header-actions .icon-btn{display:none;} .host-cta{padding:9px 14px;font-size:13px;} }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="showView('view-home');return false;">
+      Fine Booking
+    </a>
+    <nav class="primary">
+      <a href="#" class="on" onclick="goHome();return false;">Home</a>
+      <a href="#" onclick="fbGoTo('resultsTitle');return false;">Explore</a>
+      <a href="#" onclick="fbGoTo('categories');return false;">Categories</a>
+      <a href="#" onclick="fbGoTo('about');return false;">About</a>
+      <a href="https://wa.me/256702737295" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="showSaved()" aria-label="Saved places">♡</button>
+      <button class="icon-btn" id="hdrAccount" onclick="openAccount()" aria-label="Account">👤</button>
+      <button class="host-cta" onclick="showView('view-host-form')">List your business</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME VIEW ============ -->
+<div id="view-home" class="view active">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">Discover Amazing Places in Kampala, Wakiso &amp; Beyond</h1>
+      <p class="hero-sub">Hotels, Restaurants, Airbnbs and more, all in one place.</p>
+      <div class="search-pill" onclick="toggleSearchPanel()">
+        <span class="icon">⌕</span>
+        <span id="searchPillLabel">Start your search</span>
+      </div>
+
+      <div class="icon-tabs category-row" id="categories">
+        <button class="icon-tab active" data-cat="all" onclick="filterCategory('all')"><span class="ic">🏠</span>All</button>
+        <button class="icon-tab" data-cat="Hotel" onclick="filterCategory('Hotel')"><span class="ic">🏨</span>Hotels</button>
+        <button class="icon-tab" data-cat="Guesthouse" onclick="filterCategory('Guesthouse')"><span class="ic">🏡</span>Guesthouses</button>
+        <button class="icon-tab" data-cat="Motel" onclick="filterCategory('Motel')"><span class="ic">🛏️</span>Motels</button>
+        <button class="icon-tab" data-cat="Airbnb" onclick="filterCategory('Airbnb')"><span class="ic">🔑</span>Airbnbs</button>
+        <button class="icon-tab" data-cat="Restaurant" onclick="filterCategory('Restaurant')"><span class="ic">🍽️</span>Restaurants</button>
+        <button class="icon-tab" data-cat="Cafe" onclick="filterCategory('Cafe')"><span class="ic">☕</span>Cafes</button>
+        <button class="icon-tab" data-cat="Other" onclick="filterCategory('Other')"><span class="ic">📍</span>Others</button>
+      </div>
+
+      <div class="search-panel" id="searchPanel">
+        <div class="search-row">
+          <div class="field">
+            <label>Location</label>
+            <input type="text" id="locationInput" placeholder="Search places or areas, e.g. Kololo, Jinja" oninput="onLocationInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();applyFilters();}" autocomplete="off">
+            <div id="autocompleteList" class="autocomplete-list"></div>
+          </div>
+        </div>
+        <div class="search-row" style="flex-direction:column;">
+          <label style="font-size:11.5px;font-weight:600;color:var(--text-soft);margin-bottom:2px;">Price range (UGX / night)</label>
+          <div class="price-range-row">
+            <input type="range" id="priceRange" min="0" max="400000" step="10000" value="400000" oninput="onPriceChange()">
+            <div class="price-range-label" id="priceLabel">Up to 400,000</div>
+          </div>
+        </div>
+        <div class="search-actions">
+          <button class="btn-primary" onclick="applyFilters()" style="flex:1;">Search</button>
+          <button class="btn-ghost" onclick="useMyLocation()">📍 Near me</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div id="curatedRows"></div>
+
+    <section class="partners" id="partnersSection">
+      <div class="section-title">
+        <h2>Recommended for your trip</h2>
+        <span>Partner listings</span>
+      </div>
+      <div class="grid" id="partnersGrid"></div>
+    </section>
+
+    <div class="section-title">
+      <h2 id="resultsTitle">All stays</h2>
+      <span id="resultsCount" style="font-size:13.5px;color:var(--text-soft);"></span>
+    </div>
+
+    <div class="grid" id="listingsGrid"></div>
+    <div id="loadMoreWrap" style="text-align:center;margin-top:24px;"></div>
+  </div>
+
+  <section class="how">
+    <div class="wrap">
+      <h2 style="font-size:22px;">How Fine Booking works</h2>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <div><h3>Browse</h3><p>Look through real places, filtered by location and price. No login needed to look around.</p></div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <div><h3>Request</h3><p>Send your dates and details. It's a request, not an instant booking — we make sure it's actually available first.</p></div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <div><h3>We connect you</h3><p>We confirm with the host and reach out to you on WhatsApp or email to sort out the rest directly.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="why" id="about">
+      <div>
+        <h2>Built for Uganda, not squeezed in as an afterthought.</h2>
+        <p>Most big booking platforms barely cover this side of East Africa. Fine Booking is built specifically for guesthouses, motels, Airbnbs and hotels here — and for the people trying to find them.</p>
+      </div>
+      <div class="why-stats">
+        <div class="stat"><b>0%</b><span>Booking fees on your first stay</span></div>
+        <div class="stat"><b>No</b><span>Account or sign-up required</span></div>
+        <div class="stat"><b>Direct</b><span>Payment straight to the host</span></div>
+        <div class="stat"><b>WhatsApp</b><span>-friendly from request to confirmation</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ LISTING DETAIL VIEW ============ -->
+<div id="view-listing" class="view">
+  <div class="wrap">
+    <a href="#" class="back-link" onclick="showView('view-home');return false;">← Back to listings</a>
+    <div id="listingDetailContent"></div>
+  </div>
+</div>
+
+<!-- ============ BOOKING FORM VIEW ============ -->
+<div id="view-booking" class="view">
+  <div class="wrap">
+    <a href="#" class="back-link" id="bookingBackLink" onclick="return false;">← Back to listing</a>
+    <div class="form-wrap">
+      <h1 style="font-size:22px;margin-bottom:4px;" id="bookingFormTitle">Request to book</h1>
+      <p style="color:var(--text-soft);font-size:14px;margin:0 0 22px;" id="bookingSubtitle"></p>
+      <p style="font-size:13.5px;color:var(--text-soft);background:var(--bg-soft);border-radius:10px;padding:10px 12px;margin:0 0 18px;display:none;" id="reservationNoteBanner"></p>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <input type="hidden" id="listingIdField" name="listing">
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label>Full name</label>
+            <input type="text" id="guestName" required>
+          </div>
+          <div class="form-field">
+            <label>WhatsApp / phone number</label>
+            <input type="text" id="guestPhone" required placeholder="+256 7...">
+          </div>
+          <div class="form-field">
+            <label>Email (optional)</label>
+            <input type="email" id="guestEmail">
+          </div>
+          <div class="form-field">
+            <label id="checkInLabel">Check-in</label>
+            <input type="date" id="checkIn" required onchange="updateEstimate()">
+          </div>
+          <div class="form-field" id="checkOutField">
+            <label>Check-out</label>
+            <input type="date" id="checkOut" onchange="updateEstimate()">
+          </div>
+          <div class="form-field" id="reservationTimeField" style="display:none;">
+            <label>Time</label>
+            <input type="time" id="reservationTime" onchange="updateEstimate()">
+          </div>
+          <div class="form-field">
+            <label id="guestCountLabel">Guests</label>
+            <input type="number" id="guestCount" min="1" value="2" onchange="updateEstimate()">
+          </div>
+          <div class="form-field" id="roomCountField">
+            <label>Rooms needed</label>
+            <input type="number" id="roomCount" min="1" value="1" onchange="updateEstimate()">
+          </div>
+          <div class="form-field full" id="purposeField">
+            <label>Purpose of stay</label>
+            <select id="purpose">
+              <option>Leisure</option>
+              <option>Business</option>
+              <option>Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Special requests (optional)</label>
+            <textarea id="specialRequests" placeholder="Early check-in, airport pickup, dietary needs..."></textarea>
+          </div>
+        </div>
+
+        <div class="summary-box" id="summaryBox"></div>
+
+        <button type="submit" class="btn-primary" style="width:100%;padding:13px;font-size:15px;" id="bookingSubmitBtn">Send request</button>
+        <p class="response-note">This sends a request only — nothing is charged, and nothing is confirmed until the host verifies availability.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFIRMATION VIEW ============ -->
+<div id="view-confirmation" class="view">
+  <div class="wrap">
+    <div class="confirm-box">
+      <div class="confirm-icon">✓</div>
+      <h1 style="font-size:22px;">Request sent</h1>
+      <p style="color:var(--text-soft);font-size:14.5px;margin-top:10px;">We've received your request and we're checking availability with the host now. Expect a WhatsApp message or email from us shortly.</p>
+      <div class="ref-code" id="refCodeDisplay"></div>
+      <p style="color:var(--text-soft);font-size:12.8px;margin-top:10px;">Save that code — you can check your request's status with it anytime.</p>
+      <div style="margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showView('view-home')">Back to listings</button>
+        <button class="btn-ghost" onclick="showView('view-track-booking')">Track this request</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TRACK BOOKING VIEW ============ -->
+<div id="view-track-booking" class="view">
+  <div class="wrap">
+    <a href="#" class="back-link" onclick="showView('view-home');return false;">← Back</a>
+    <div class="form-wrap">
+      <h1 style="font-size:22px;margin-bottom:4px;">Track your booking</h1>
+      <p style="color:var(--text-soft);font-size:14px;margin:0 0 18px;">Enter the reference code you got when you sent your request (e.g. FB-2026-1234).</p>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="trackRefInput" placeholder="FB-2026-1234" style="flex:1;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit;">
+        <button class="btn-primary" onclick="trackBooking()">Check</button>
+      </div>
+      <div id="trackResultBox" style="margin-top:20px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TERMS VIEW ============ -->
+<div id="view-terms" class="view">
+  <div class="wrap">
+    <div class="terms-wrap">
+      <a href="#" class="back-link" onclick="showView('view-home');return false;">← Back</a>
+      <h1>Terms &amp; Disclaimer</h1>
+      <p>Fine Booking is a platform that connects guests with hotels, motels, guesthouses, Airbnbs and restaurants across Uganda. Here's how it works, and what you should know.</p>
+
+      <h3>What we do</h3>
+      <p>We help guests discover places to stay and eat, and we pass booking requests along to hosts. Where a listing has its own booking or payment system, we connect you directly to it.</p>
+
+      <h3>What we don't do</h3>
+      <p>Fine Booking does not process payments, and we are not a party to the booking agreement between you and the host. Payment and final arrangements are handled directly between the guest and the host.</p>
+
+      <h3>No guarantees</h3>
+      <p>While we do our best to list genuine, verified hosts, Fine Booking cannot guarantee the accuracy of listings, availability, pricing, or property condition. Please confirm details directly with the host before paying.</p>
+
+      <h3>Your responsibility</h3>
+      <p>Any dispute, damage, loss or disagreement arising from a booking is between you and the host directly. Fine Booking is not liable for issues arising from bookings made through the platform.</p>
+
+      <h3>Contact</h3>
+      <p>Questions? Reach us at hellofinebooking@gmail.com or WhatsApp +256 702 737295</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<!-- ============ ADMIN VIEW ============ -->
+<div id="view-admin" class="view">
+  <div class="wrap" style="padding-bottom:60px;">
+    <a href="#" class="back-link" onclick="showView('view-home');return false;">← Back to site</a>
+
+    <div id="adminLoginBox" style="max-width:360px;margin:60px auto;text-align:center;">
+      <h1 style="font-size:22px;margin-bottom:10px;">Admin access</h1>
+      <p style="color:var(--text-soft);font-size:14px;margin-bottom:18px;">Sign in to manage listings.</p>
+      <input type="email" id="adminEmailInput" placeholder="Email" autocomplete="username" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:16px;margin-bottom:10px;">
+      <input type="password" id="adminPasswordInput" placeholder="Password" autocomplete="current-password" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:16px;margin-bottom:12px;">
+      <button class="btn-primary" style="width:100%;padding:11px;" onclick="checkAdminPassword()">Enter</button>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+
+      <div id="firebaseStatusBanner" style="border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:13.5px;font-weight:600;"></div>
+
+      <div class="section-title">
+        <h2>Booking requests <span id="pendingCountBadge"></span></h2>
+        <span></span>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:10px;">
+        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+          <select id="bookingsStatusFilter" onchange="renderBookingsTable()" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending only</option>
+            <option value="confirmed">Confirmed only</option>
+            <option value="declined">Declined only</option>
+          </select>
+          <select id="bookingsTimeFilter" onchange="renderBookingsTable()" style="border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;">
+            <option value="all">All dates</option>
+            <option value="upcoming">Upcoming only</option>
+            <option value="past">Past only</option>
+          </select>
+        </div>
+        <div id="bookingsTable"><p style="font-size:13.5px;color:var(--text-soft);">Loading...</p></div>
+      </div>
+
+      <div class="section-title">
+        <h2>Host submissions <span id="submissionsCountBadge"></span></h2>
+        <span></span>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:10px;">
+        <p style="font-size:13.5px;color:var(--text-soft);margin:0 0 14px;">Places hosts sent in themselves. Nothing here is public until you tap "Review &amp; publish", check it over, add the map position and save.</p>
+        <div id="submissionsTable"><p style="font-size:13.5px;color:var(--text-soft);">Loading...</p></div>
+      </div>
+
+      <div class="section-title">
+        <h2>Partners (Recommended banner)</h2>
+        <span></span>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:10px;">
+        <p style="font-size:13.5px;color:var(--text-soft);margin:0 0 14px;">These show in the "Recommended for your trip" banner near the top of the homepage. Guests tap a partner to open its link in a new tab.</p>
+        <div id="partnersAdminList" style="margin-bottom:16px;"></div>
+
+        <h3 id="partnerFormTitle" style="font-size:15px;margin-bottom:12px;">Add a partner</h3>
+        <form id="partnerForm" onsubmit="savePartnerFromAdmin(event)">
+          <input type="hidden" id="partnerEditId">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Partner name</label>
+              <input type="text" id="partnerName" required placeholder="e.g. Nile Adventure Tours">
+            </div>
+            <div class="form-field">
+              <label>Where (area / city)</label>
+              <input type="text" id="partnerLocation" required placeholder="e.g. Jinja">
+            </div>
+            <div class="form-field">
+              <label>Short tagline (optional)</label>
+              <input type="text" id="partnerNote" placeholder="e.g. Rafting &amp; boat trips">
+            </div>
+            <div class="form-field full">
+              <label>Image URL (upload to Cloudinary/imgbb first, paste the link)</label>
+              <input type="text" id="partnerImage" required placeholder="https://...jpg">
+            </div>
+            <div class="form-field full">
+              <label>Where should tapping it go? (website, WhatsApp link, or just a phone number)</label>
+              <input type="text" id="partnerLink" placeholder="https://theirsite.com  or  +256 7...">
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:14px;">
+            <button type="submit" class="btn-primary" style="flex:1;padding:12px;">Save partner</button>
+            <button type="button" class="btn-ghost" onclick="resetPartnerForm()">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section-title">
+        <h2>Fix listing locations (one-time)</h2>
+        <span></span>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:10px;">
+        <p style="font-size:13.5px;color:var(--text-soft);margin:0 0 14px;">Looks up every listing's real suburb/town from its coordinates and corrects the saved location text — fixes places that got mislabeled with whatever area name was typed into a bulk search (e.g. a place actually in Katabi but tagged "Entebbe"). Safe to run more than once; it skips anything already correct.</p>
+        <button type="button" class="btn-primary" id="fixLocationsBtn" onclick="fixAllListingLocations()">Run one-time location fix</button>
+        <div id="fixLocationsProgress" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="section-title">
+        <h2>Bulk import places (from OpenStreetMap)</h2>
+        <span></span>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:10px;">
+        <p style="font-size:13.5px;color:var(--text-soft);margin:0 0 14px;">Pull in real places by name and location only — no photos or prices, since that data isn't ours to copy. These land as "quick add" listings you can edit later as you contact each one.</p>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Area to search</label>
+            <input type="text" id="bulkArea" placeholder="e.g. Kololo, Kampala">
+          </div>
+          <div class="form-field">
+            <label>Radius</label>
+            <select id="bulkRadius">
+              <option value="2000">2 km</option>
+              <option value="5000" selected>5 km</option>
+              <option value="10000">10 km</option>
+              <option value="20000">20 km</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Categories to pull in</label>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;">
+              <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13.5px;"><input type="checkbox" id="bulkHotel" checked style="width:auto;"> Hotels</label>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13.5px;"><input type="checkbox" id="bulkGuesthouse" checked style="width:auto;"> Guesthouses</label>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13.5px;"><input type="checkbox" id="bulkMotel" checked style="width:auto;"> Motels</label>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:13.5px;"><input type="checkbox" id="bulkRestaurant" checked style="width:auto;"> Restaurants</label>
+            </div>
+            <p style="font-size:12px;color:var(--text-soft);margin-top:6px;">Airbnbs aren't included — short-term rentals aren't tagged distinctly in this open map data, so those still need to be added one by one.</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="bulkSearchPlaces()">Search this area</button>
+        <p style="font-size:11.5px;color:var(--text-soft);margin-top:8px;">A wide radius (10–20km) can take a minute or two — each place without existing address data gets individually checked so it's labeled correctly, rather than lumped under the area you typed.</p>
+
+        <div id="bulkResults" style="margin-top:16px;"></div>
+        <p style="font-size:11.5px;color:var(--text-soft);margin-top:14px;">Place data © OpenStreetMap contributors, available under the Open Database Licence.</p>
+      </div>
+
+      <div class="section-title">
+        <h2 id="adminFormTitle">Add a new listing</h2>
+        <span></span>
+      </div>
+
+      <form id="adminForm" onsubmit="saveListingFromAdmin(event)" class="form-wrap" style="max-width:720px;margin:0;">
+        <input type="hidden" id="adminEditId">
+
+        <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:18px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;">
+            <input type="checkbox" id="admQuickAdd" style="width:auto;" onchange="toggleQuickAdd()"> Quick add — location only, no price/photos yet
+          </label>
+          <p style="font-size:12.8px;color:var(--text-soft);margin:6px 0 0;">Use this for places you've found on the map but haven't contacted yet. Guests can still see them and get directions — just no booking form until you upgrade it with real details.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label>Property / restaurant name</label>
+            <input type="text" id="admName" required>
+          </div>
+          <div class="form-field">
+            <label>Category</label>
+            <select id="admCategory">
+              <option>Hotel</option>
+              <option>Guesthouse</option>
+              <option>Motel</option>
+              <option>Airbnb</option>
+              <option>Restaurant</option>
+              <option>Cafe</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Find location (search a place name or address — this fills the map coordinates below automatically)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="admGeoSearch" placeholder="e.g. Kololo, Kampala or the property name" style="flex:1;">
+              <button type="button" class="btn-ghost" onclick="searchGeocode()">Find on map</button>
+            </div>
+            <div id="geoResults" style="margin-top:8px;"></div>
+          </div>
+          <div class="form-field">
+            <label>Location (area, city)</label>
+            <input type="text" id="admLocation" required placeholder="e.g. Kololo, Kampala">
+          </div>
+          <div class="form-field">
+            <label>Price (UGX, per night or per person)</label>
+            <input type="number" id="admPrice" required min="0">
+          </div>
+          <div class="form-field" id="admCapacityField">
+            <label>Guest capacity (optional — leave blank if it doesn't apply)</label>
+            <input type="number" id="admCapacity" min="1">
+          </div>
+          <div class="form-field">
+            <label>Latitude</label>
+            <input type="text" id="admLat" placeholder="0.3400" required>
+          </div>
+          <div class="form-field">
+            <label>Longitude <span style="font-weight:400;color:var(--text-soft);">(auto-filled by search above, or enter manually)</span></label>
+            <input type="text" id="admLng" placeholder="32.5900" required>
+          </div>
+          <div class="form-field full">
+            <label>Description</label>
+            <textarea id="admDescription" required placeholder="A few sentences guests will read on the listing page..."></textarea>
+          </div>
+          <div class="form-field full">
+            <label>Upload photos directly (or paste links below instead)</label>
+            <input type="file" id="admImageFiles" accept="image/*" multiple onchange="updateRequiredAdminFields()">
+            <div id="admImageFilesProgress" style="margin-top:6px;"></div>
+          </div>
+          <div class="form-field full">
+            <label>Image URLs (one per line — only needed if you didn't upload photos above)</label>
+            <textarea id="admImages" placeholder="https://...jpg&#10;https://...jpg"></textarea>
+          </div>
+          <div class="form-field full">
+            <label>Amenities (comma-separated)</label>
+            <input type="text" id="admAmenities" placeholder="Free WiFi, Hot water, Parking">
+          </div>
+          <div class="form-field full" id="admRoomsField">
+            <label>Room types (optional — for places with more than one room/price, one per line: Name | Price | Capacity | Image URL)</label>
+            <textarea id="admRooms" placeholder="Garden View Room | 150000 | 2 | https://...&#10;Family Suite | 230000 | 4 | https://..."></textarea>
+            <p style="font-size:12.5px;color:var(--text-soft);margin-top:6px;">Leave blank if this place has one single price — the Price field above will be used instead.</p>
+          </div>
+          <div class="form-field">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+              <input type="checkbox" id="admVerified" style="width:auto;"> Verified by you
+            </label>
+          </div>
+          <div class="form-field">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+              <input type="checkbox" id="admGuestFavorite" style="width:auto;"> Mark as guest favorite
+            </label>
+          </div>
+          <div class="form-field full" id="admLocationOnlyField">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+              <input type="checkbox" id="admLocationOnly" style="width:auto;" onchange="toggleLocationOnlyFields()"> Location only (no booking — e.g. bars)
+            </label>
+            <p style="font-size:12.5px;color:var(--text-soft);margin:6px 0 0;">The listing page will only show photos, services and directions — no "Request to Book", no room types, no contact buttons.</p>
+          </div>
+          <div class="form-field full" id="admBookingTypeField">
+            <label>Booking type</label>
+            <select id="admBookingType">
+              <option value="stay">Book a stay (check-in / check-out — Airbnbs, hotel rooms)</option>
+              <option value="table">Reserve a table (date, time, party size — restaurants, dine-only hotels)</option>
+            </select>
+          </div>
+          <div class="form-field full" id="admReservationNoteField">
+            <label>Reservation terms (shown to guests above the button, and in your request email)</label>
+            <input type="text" id="admReservationNote" placeholder="e.g. Free reservation, or Deposit required — host will share payment details on WhatsApp">
+            <p style="font-size:12.5px;color:var(--text-soft);margin:6px 0 0;">The guest pays the host directly — this is just a note so they know what to expect before sending a request.</p>
+          </div>
+          <div class="form-field full">
+            <label>Services offered (comma-separated — shown on the listing page)</label>
+            <input type="text" id="admServices" placeholder="Live music, Pool table, Outdoor seating">
+          </div>
+          <div class="form-field full" id="admHasOwnSystemField">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+              <input type="checkbox" id="admHasOwnSystem" style="width:auto;" onchange="toggleAdminBookingFields()"> This host has their own booking/payment system
+            </label>
+            <p style="font-size:12.5px;color:var(--text-soft);margin:6px 0 0;">Price, description and photos become optional — their own site already has that. Just add the name, location and their booking link below.</p>
+          </div>
+          <div class="form-field full" id="admOwnerPhoneField">
+            <label>Host phone/WhatsApp (shown as Call + WhatsApp buttons on the listing page)</label>
+            <input type="text" id="admOwnerPhone" placeholder="256700000000">
+          </div>
+          <div class="form-field full" id="admOwnerEmailField">
+            <label>Owner email (shown in your Booking requests as a reminder of who to tell)</label>
+            <input type="email" id="admOwnerEmail" placeholder="host@example.com">
+          </div>
+          <div class="form-field full" id="admWeb3FormsKeyField">
+            <label>Host's own Web3Forms access key (optional)</label>
+            <input type="text" id="admWeb3FormsKey" placeholder="leave blank to send requests to your own inbox">
+            <p style="font-size:12.5px;color:var(--text-soft);margin:6px 0 0;">This is the only real way to send a specific host their own booking request emails: the host creates a free account at web3forms.com, copies their personal access key, and gives it to you to paste here. Leave this blank and the request still comes to your inbox like before.</p>
+          </div>
+          <div class="form-field full" id="admExternalUrlField" style="display:none;">
+            <label>Their booking/payment page URL</label>
+            <input type="text" id="admExternalUrl" placeholder="https://...">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button type="submit" class="btn-primary" style="flex:1;padding:12px;">Save listing</button>
+          <button type="button" class="btn-ghost" onclick="resetAdminForm()">Clear form</button>
+        </div>
+      </form>
+
+      <div class="section-title" style="margin-top:44px;">
+        <h2>Your listings (this device)</h2>
+        <span></span>
+      </div>
+      <input type="text" id="adminListingSearch" placeholder="Search listings by name..." oninput="renderAdminTable()" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:16px;margin-bottom:14px;box-sizing:border-box;">
+      <div id="adminListingsTable"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LIST YOUR PLACE (HOST SUBMISSION) VIEW ============ -->
+<div id="view-host-form" class="view">
+  <div class="wrap">
+    <a href="#" class="back-link" onclick="showView('view-home');return false;">← Back</a>
+    <div class="form-wrap">
+      <h1 style="font-size:22px;margin-bottom:4px;">List your place on Fine Booking</h1>
+      <p style="color:var(--text-soft);font-size:14px;margin:0 0 22px;">Free to list. Tell us about your place and we'll reach out to get it live.</p>
+
+      <form id="hostForm" onsubmit="submitHostForm(event)" enctype="multipart/form-data">
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label>Property / restaurant name</label>
+            <input type="text" id="hostPlaceName" required>
+          </div>
+          <div class="form-field">
+            <label>Category</label>
+            <select id="hostCategory">
+              <option>Hotel</option>
+              <option>Guesthouse</option>
+              <option>Motel</option>
+              <option>Airbnb</option>
+              <option>Restaurant</option>
+              <option>Cafe</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Location (area, city)</label>
+            <input type="text" id="hostLocation" required placeholder="e.g. Kololo, Kampala">
+          </div>
+          <div class="form-field">
+            <label>Your name</label>
+            <input type="text" id="hostName" required>
+          </div>
+          <div class="form-field">
+            <label>WhatsApp / phone number</label>
+            <input type="text" id="hostPhone" required placeholder="+256 7...">
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" id="hostEmail" required>
+          </div>
+          <div class="form-field">
+            <label>What can guests do here?</label>
+            <select id="hostBookingType">
+              <option value="stay">Book a stay (rooms, Airbnb)</option>
+              <option value="table">Reserve a table (restaurant, cafe)</option>
+              <option value="location">Just show my location (no booking)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Price in UGX (optional — per night or per person)</label>
+            <input type="number" id="hostPrice" min="0">
+          </div>
+          <div class="form-field">
+            <label>Guest capacity (optional)</label>
+            <input type="number" id="hostCapacity" min="1">
+          </div>
+          <div class="form-field">
+            <label>Reservation terms (optional)</label>
+            <input type="text" id="hostReservationNote" placeholder="e.g. Free reservation, or deposit needed">
+          </div>
+          <div class="form-field full">
+            <label>Describe your place</label>
+            <textarea id="hostDescription" required placeholder="Rooms, what makes it worth staying/eating at..."></textarea>
+          </div>
+          <div class="form-field full">
+            <label>Amenities (optional — separate with commas)</label>
+            <input type="text" id="hostAmenities" placeholder="Wi-Fi, Parking, Breakfast, Pool">
+          </div>
+          <div class="form-field full">
+            <label>Services (optional — separate with commas)</label>
+            <input type="text" id="hostServices" placeholder="Airport pickup, Laundry, Event hosting">
+          </div>
+          <div class="form-field full">
+            <label>Room types (optional — one per line: Name | Price | Capacity)</label>
+            <textarea id="hostRooms" placeholder="Standard Room | 120000 | 2&#10;Family Suite | 230000 | 4"></textarea>
+          </div>
+          <div class="form-field full">
+            <label>Photos (up to 8)</label>
+            <input type="file" id="hostPhoto" accept="image/*" multiple style="display:none;" onchange="addHostPhotos(this)">
+            <button type="button" class="btn-ghost" onclick="document.getElementById('hostPhoto').click()">＋ Add photos from your phone</button>
+            <div id="hostPhotoPreview" class="host-photo-grid"></div>
+            <p style="font-size:12.5px;color:var(--text-soft);margin-top:6px;">Photos are shrunk automatically on your phone, so they upload fast even on slow data.</p>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:13px;font-size:15px;margin-top:10px;">Submit for review</button>
+        <p id="hostSubmitStatus" style="font-size:13px;color:var(--accent-dark);margin:10px 0 0;text-align:center;"></p>
+        <p class="response-note">We'll review and reach out on WhatsApp or email before your place goes live — nothing is published automatically.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="view-auth" class="view"><div class="container"><div class="auth-card">
+  <h2 id="authTitle">Welcome back</h2><p class="sub" id="authSub">Log in to see your bookings and saved places.</p>
+  <div class="auth-tabs"><button id="tabLogin" class="on" onclick="setAuthMode('login')">Log in</button><button id="tabSignup" onclick="setAuthMode('signup')">Sign up</button></div>
+  <div id="fldName" style="display:none"><label for="authName">Full name</label><input id="authName" type="text" autocomplete="name"></div>
+  <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email">
+  <label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters" onkeydown="if(event.key==='Enter')submitAuth()">
+  <button class="btn-primary" id="authGo" onclick="submitAuth()">Log in</button>
+  <button class="auth-link" id="authForgot" onclick="forgotPassword()">Forgot password?</button>
+  <div class="auth-msg" id="authMsg"></div>
+  <div class="auth-or">or</div>
+  <button class="btn-google" onclick="googleAuth()">Continue with Google</button>
+  <p style="font-size:12.5px;color:var(--text-soft);margin-top:16px;text-align:center">You can also book without an account.</p>
+</div></div></div>
+<div id="view-account" class="view"><div class="container"><div class="auth-card" style="max-width:640px">
+  <div class="acct-head"><div class="acct-av" id="acctAv">F</div><div><b id="acctName">Guest</b><span id="acctEmail"></span></div></div>
+  <div class="acct-actions"><button class="btn-ghost" onclick="showSaved()">♡ Saved places</button><button class="btn-ghost" onclick="showView('view-track-booking')">Track by code</button><button class="btn-ghost" onclick="fbLogout()">Log out</button></div>
+  <h3 style="margin:0 0 12px">My bookings</h3><div id="acctBookings"><p style="color:var(--text-soft);font-size:14px">Loading…</p></div>
+</div></div></div>
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px;">Fine Booking</div>
+        <p style="max-width:280px;">A local directory for guesthouses, motels, Airbnbs, hotels and restaurants across Uganda — no booking fees to start.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#" onclick="filterCategory('all');showView('view-home');return false;">All stays</a>
+        <a href="#" onclick="filterCategory('Restaurant');showView('view-home');return false;">Restaurants</a>
+        <a href="#" onclick="showView('view-track-booking');return false;">Track a booking</a>
+      </div>
+      <div>
+        <h4>Hosts</h4>
+        <a href="#" onclick="showView('view-host-form');return false;">List your place</a>
+        <a href="#" onclick="showView('view-terms');return false;">Terms</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="#">TikTok</a>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fine Booking, Uganda.</span>
+      <span><a href="mailto:hellofinebooking@gmail.com" style="text-decoration:underline;">hellofinebooking@gmail.com</a> · <a href="tel:+256702737295" style="text-decoration:underline;">Call</a> · <a href="https://wa.me/256702737295" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" id="navExplore" onclick="goHome()">
+    <span class="ic">⌕</span> Explore
+  </button>
+  <button class="nav-item" id="navSaved" onclick="showSaved()">
+    <span class="ic">♡</span> Saved
+  </button>
+  <button class="nav-item" id="navAccount" onclick="openAccount()">
+    <span class="ic">☺</span> Account
+  </button>
+  <button class="nav-item" id="navTerms" onclick="showView('view-terms')">
+    <span class="ic">ⓘ</span> Terms
+  </button>
+</nav>
+
+<script>
+/* ============================================================
+   FINE BOOKING — DEMO DATA
+   Replace image URLs, listing details, and the Web3Forms
+   access key with your real ones before going live.
+============================================================ */
+
+/* ============================================================
+   ADD TO HOME SCREEN SUPPORT
+   ------------------------------------------------------------
+   Draws a simple "FB" app icon on a canvas at load time (no
+   separate image file needed since this is one static HTML
+   file), then wires it up as the iOS home-screen icon and as
+   part of a web app manifest for Android/Chrome's install
+   prompt. Safe to leave as-is; swap in a real hosted icon URL
+   later if you want a fancier logo.
+============================================================ */
+(function setupAddToHomeScreen(){
+  try{
+    const logoUrl = new URL("F7E7DAEF-5F48-451D-A307-8A3EBAB4E401.png", location.href).href;
+
+    const appleIcon = document.createElement("link");
+    appleIcon.rel = "apple-touch-icon";
+    appleIcon.href = logoUrl;
+    document.head.appendChild(appleIcon);
+
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = "manifest.webmanifest";
+    document.head.appendChild(manifestLink);
+
+    if("serviceWorker" in navigator && location.protocol === "https:"){
+      navigator.serviceWorker.register("sw.js").catch(err => console.log("Service worker not registered:", err));
+    }
+  }catch(err){
+    console.log("Add-to-home-screen setup skipped:", err);
+  }
+})();
+
+/* Asks visitors to install the site as an app (Android/Chrome prompt, iPhone how-to hint) */
+(function setupInstallPrompt(){
+  try{
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if(isStandalone) return;
+    const KEY = "fb_install_dismissed";
+    try{
+      if(Date.now() - Number(localStorage.getItem(KEY) || 0) < 14 * 24 * 60 * 60 * 1000) return;
+    }catch(e){}
+    let deferredPrompt = null;
+
+    function hideBanner(remember){
+      const el = document.getElementById("installBanner");
+      if(el) el.remove();
+      if(remember){ try{ localStorage.setItem(KEY, String(Date.now())); }catch(e){} }
+    }
+
+    function showBanner(isIOS){
+      if(document.getElementById("installBanner")) return;
+      const el = document.createElement("div");
+      el.id = "installBanner";
+      el.className = "install-banner";
+      el.innerHTML =
+        '<img class="install-logo" src="F7E7DAEF-5F48-451D-A307-8A3EBAB4E401.png" alt="">' +
+        '<div class="install-text"><b>Install Fine Booking</b><span>' +
+        (isIOS ? "Tap Share, then “Add to Home Screen”" : "Add it to your phone for quick access") +
+        '</span></div>' +
+        (isIOS ? "" : '<button type="button" class="install-go">Install</button>') +
+        '<button type="button" class="install-close" aria-label="Close">×</button>';
+      document.body.appendChild(el);
+      el.querySelector(".install-close").onclick = () => hideBanner(true);
+      const go = el.querySelector(".install-go");
+      if(go){
+        go.onclick = () => {
+          if(!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(choice => {
+            deferredPrompt = null;
+            hideBanner(choice.outcome !== "accepted");
+          });
+        };
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setTimeout(() => showBanner(false), 4000);
+    });
+    window.addEventListener("appinstalled", () => hideBanner(false));
+    if(/iphone|ipad|ipod/i.test(navigator.userAgent)) setTimeout(() => showBanner(true), 4000);
+  }catch(err){
+    console.log("Install prompt skipped:", err);
+  }
+})();
+
+const WEB3FORMS_ACCESS_KEY = "cbeb3201-49cb-4522-9818-9382c3248ff3";
+
+/* ============================================================
+   FIREBASE (shared, live database)
+   ------------------------------------------------------------
+   Replace the values below with your own project's config —
+   get this from console.firebase.google.com after creating a
+   project and turning on "Firestore Database".
+   Until you do, the site quietly falls back to saving listings
+   only in this browser (the old behaviour) so nothing breaks.
+============================================================ */
+var FB_TITLE = document.title;
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function safeUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD01ng33Y5ASX1v7uhMDPN8qW6rxPqXIgk",
+  authDomain: "hellofinebooking-b6be2.firebaseapp.com",
+  projectId: "hellofinebooking-b6be2",
+  storageBucket: "hellofinebooking-b6be2.firebasestorage.app",
+  messagingSenderId: "1045074877373",
+  appId: "1:1045074877373:web:6c0b65f80f26091f3590d4"
+};
+
+let db = null;
+let storage = null;
+let auth = null;
+let storageReady = false;
+let firebaseReady = false;
+let firebaseStatusReason = "";
+try{
+  if(FIREBASE_CONFIG.apiKey === "YOUR_API_KEY"){
+    firebaseStatusReason = "Config still has placeholder values.";
+  } else if(typeof firebase === "undefined"){
+    firebaseStatusReason = "Firebase SDK script didn't load (check internet connection or ad-blocker).";
+  } else {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+    try{ auth = firebase.auth(); }catch(authErr){ console.log("Firebase Auth not available:", authErr); }
+    firebaseReady = true;
+    firebaseStatusReason = "Connected.";
+    try{ storage = firebase.storage(); storageReady = true; }
+    catch(storageErr){ console.log("Firebase Storage not available yet (enable it in the Firebase Console):", storageErr); }
+  }
+}catch(err){
+  console.log("Firebase not connected yet — using this browser's storage only.", err);
+  firebaseReady = false;
+  firebaseStatusReason = "Error: " + err.message;
+}
+
+const defaultListings = [
+  {
+    id:1, name:"Kololo Garden Suites", category:"Airbnb", location:"Kololo, Kampala",
+    price:180000, capacity:4, lat:0.3400, lng:32.5900, rating:4.9, guestFavorite:true,
+    images:["https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=70&auto=format","https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=70&auto=format","https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=70&auto=format"],
+    description:"A quiet two-bedroom apartment with a private garden, ten minutes from the city centre. Popular with business travellers who want space to actually breathe.",
+    amenities:["Free WiFi","Backup generator","Private parking","Hot water","Kitchen"],
+    rooms:[
+      {id:"r1", name:"Garden View Room", price:150000, capacity:2, image:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=70&auto=format"},
+      {id:"r2", name:"Family Suite", price:230000, capacity:4, image:"https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=70&auto=format"}
+    ],
+    verified:true, hasOwnSystem:false, ownerEmail:"host1@example.com"
+  },
+  {
+    id:2, name:"Lakeview Motel", category:"Motel", location:"Entebbe",
+    price:70000, capacity:2, lat:0.0512, lng:32.4637, rating:4.6, guestFavorite:false,
+    images:["https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=70&auto=format","https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=70&auto=format"],
+    description:"Simple, clean rooms a short boda ride from the airport — a solid option for a night before an early flight.",
+    amenities:["Free WiFi","Airport pickup on request","Restaurant on site"],
+    verified:true, hasOwnSystem:false, ownerEmail:"host2@example.com"
+  },
+  {
+    id:3, name:"Jinja Nile Guesthouse", category:"Guesthouse", location:"Jinja",
+    price:95000, capacity:3, lat:0.4479, lng:33.2026, rating:4.93, guestFavorite:true,
+    images:["https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=70&auto=format","https://images.unsplash.com/photo-1568495248636-6432b97bd949?w=600&q=70&auto=format"],
+    description:"A family-run guesthouse a few minutes' walk from the Nile, with a wide veranda made for slow mornings.",
+    amenities:["Free WiFi","Garden","Breakfast included","Hot water"],
+    verified:true, hasOwnSystem:false, ownerEmail:"host3@example.com"
+  },
+  {
+    id:4, name:"Serena-style Business Hotel", category:"Hotel", location:"Nakasero, Kampala",
+    price:320000, capacity:2, lat:0.3170, lng:32.5820, rating:4.8, guestFavorite:false,
+    images:["https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=70&auto=format","https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=70&auto=format"],
+    description:"A polished business hotel with its own booking and payment system — requests here go straight to their platform.",
+    amenities:["Free WiFi","Pool","Gym","Conference rooms","Restaurant"],
+    verified:true, hasOwnSystem:true, externalBookingUrl:"https://example-hotel-booking.com"
+  },
+  {
+    id:5, name:"Bunyonyi Hillside Cottage", category:"Airbnb", location:"Lake Bunyonyi",
+    price:140000, capacity:5, lat:-1.2833, lng:29.9167, rating:4.7, guestFavorite:false,
+    images:["https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?w=600&q=70&auto=format","https://images.unsplash.com/photo-1522798514-97ceb8c4f1c8?w=600&q=70&auto=format"],
+    description:"A wooden cottage overlooking the lake, best reached with a bit of daylight left for the drive up.",
+    amenities:["Fireplace","Lake view","Free WiFi","Kitchen"],
+    verified:false, hasOwnSystem:false, ownerEmail:"host5@example.com"
+  },
+  {
+    id:6, name:"Kabalagala Bites Restaurant", category:"Restaurant", location:"Kabalagala, Kampala",
+    price:35000, capacity:6, lat:0.2939, lng:32.5978, rating:4.5, guestFavorite:true,
+    images:["https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=70&auto=format","https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=70&auto=format"],
+    description:"Local and continental dishes, best known for its grilled tilapia. Reservations recommended on weekends.",
+    amenities:["Outdoor seating","Live band Fridays","Parking"],
+    verified:true, hasOwnSystem:false, ownerEmail:"host6@example.com"
+  },
+  {
+    id:7, name:"Airport Junction Motel", category:"Motel", location:"Entebbe Road",
+    price:60000, capacity:2, lat:0.1200, lng:32.5100, rating:4.2, guestFavorite:false,
+    images:["https://images.unsplash.com/photo-1590073242678-70ee3fc28f8e?w=600&q=70&auto=format","https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=600&q=70&auto=format"],
+    description:"No-frills rooms right off the main road, good for a short stopover.",
+    amenities:["Free WiFi","24hr reception"],
+    verified:false, hasOwnSystem:false, ownerEmail:"host7@example.com"
+  },
+  {
+    id:8, name:"Muyenga Rooftop Apartment", category:"Airbnb", location:"Muyenga, Kampala",
+    price:210000, capacity:3, lat:0.2986, lng:32.6089, rating:5.0, guestFavorite:true,
+    images:["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=70&auto=format","https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=70&auto=format"],
+    description:"A rooftop one-bedroom with a view over the city, a short drive from Kabalagala's restaurants.",
+    amenities:["Rooftop terrace","Free WiFi","Backup generator","Hot water"],
+    verified:true, hasOwnSystem:false, ownerEmail:"host8@example.com"
+  }
+];
+
+const samplePartners = [
+  {name:"Nile Adventure Tours", category:"Partner", location:"Jinja", price:null, image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600&q=70&auto=format", note:"White-water rafting & boat trips"},
+  {name:"Kampala Boda Rides", category:"Partner", location:"Kampala-wide", price:null, image:"https://images.unsplash.com/photo-1558980664-10e7170b5df9?w=600&q=70&auto=format", note:"Reliable rider partners for guests"}
+];
+
+let partners = samplePartners.slice(); // replaced by real saved partners once you add any in Admin
+let partnersAreSamples = true;
+
+let locations = [...new Set(defaultListings.map(l => l.location))];
+let listings = defaultListings.slice(); // refreshAllListings() below fills this in properly (local or Firestore)
+
+let state = {category:"all", locationFilter:"", maxPrice:400000};
+let currentListingId = null;
+let currentReference = null;
+
+/* ---------- View switching ---------- */
+function showView(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(id !== "view-listing" && location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if(id !== "view-listing") document.title = FB_TITLE;
+  if(typeof gtag === "function"){
+    gtag('event', 'page_view', { page_title: id, page_path: "/" + id });
+  }
+}
+
+/* ---------- Rendering listings ---------- */
+function haversine(lat1,lng1,lat2,lng2){
+  const R=6371, dLat=(lat2-lat1)*Math.PI/180, dLng=(lng2-lng1)*Math.PI/180;
+  const a=Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function formatUGX(n){ return "UGX " + n.toLocaleString(); }
+
+function getSaved(){
+  try{ return JSON.parse(localStorage.getItem("fb_saved") || "[]"); }catch(e){ return []; }
+}
+function toggleSave(id, btn, event){
+  event.stopPropagation();
+  let saved = getSaved();
+  if(saved.includes(id)){ saved = saved.filter(x => x !== id); }
+  else{ saved.push(id); }
+  localStorage.setItem("fb_saved", JSON.stringify(saved));
+  if(btn) btn.classList.toggle("saved");
+}
+
+function listingMinPrice(l){
+  if(l.rooms && l.rooms.length > 0){
+    return Math.min(...l.rooms.map(r => r.price));
+  }
+  return l.price;
+}
+
+function cardHTML(l, eager){
+  const saved = getSaved().includes(l.id);
+  const hasRooms = l.rooms && l.rooms.length > 0;
+  const priceLabel = l.basic ? "Contact for details" : (hasRooms ? "From " + formatUGX(listingMinPrice(l)) : (l.price != null ? formatUGX(l.price) : "See price on their site"));
+  return `
+    <div class="card" onclick="openListing(${l.id})">
+      <div class="card-img">
+        <img src="${esc(l.images[0])}" alt="${esc(l.name)}" loading="${eager === true ? 'eager' : 'lazy'}" ${eager === true ? 'fetchpriority="high"' : ''} decoding="async">
+        ${l.basic ? '<span class="badge">Location only</span>' : (l.guestFavorite ? '<span class="badge">Guest favorite</span>' : (l.verified ? '<span class="badge">Verified</span>' : ''))}
+        <button class="save-btn ${saved ? 'saved' : ''}" onclick="toggleSave(${l.id}, this, event)">${saved ? '♥' : '♡'}</button>
+      </div>
+      <div class="card-body">
+        <div class="card-top-row">
+          <div class="card-name">${esc(l.name)}</div>
+          ${l.basic ? '' : `<div class="card-rating">★ ${l.rating.toFixed(2)}</div>`}
+        </div>
+        <div class="card-loc">${esc(l.location)}${hasRooms ? ' · ' + l.rooms.length + ' room types' : ''}</div>
+        <div class="card-price-line"><b>${priceLabel}</b> ${l.basic ? '' : `<span>${isDiningCategory(l.category) ? "avg / person" : "/ night"}</span>`}</div>
+      </div>
+    </div>`;
+}
+
+function renderCuratedRows(){
+  const container = document.getElementById("curatedRows");
+  const partnersSection = document.getElementById("partnersSection");
+  const isFiltered = state.category !== "all" || state.locationFilter || state.sortByDistance;
+  if(partnersSection) partnersSection.style.display = isFiltered ? "none" : "";
+  if(isFiltered){
+    container.innerHTML = "";
+    return;
+  }
+  const byLocation = {};
+  listings.forEach(l => {
+    const area = l.location.split(",").pop().trim();
+    byLocation[area] = byLocation[area] || [];
+    byLocation[area].push(l);
+  });
+  // Only the top 3 busiest areas — showing every single area here is what
+  // was pushing the Recommended banner far down the page.
+  const topAreas = Object.keys(byLocation)
+    .sort((a, b) => byLocation[b].length - byLocation[a].length)
+    .slice(0, 3);
+  container.innerHTML = topAreas.map(area => `
+    <div class="section-title">
+      <h2>Popular in ${area}</h2>
+    </div>
+    <div class="row-scroll">
+      ${byLocation[area].map(cardHTML).join("")}
+    </div>
+  `).join("");
+}
+
+function renderListings(){
+  const filterKey = JSON.stringify({c:state.category, l:state.locationFilter, p:state.maxPrice, d:state.sortByDistance});
+  if(filterKey !== state.lastFilterKey){
+    state.visibleCount = PAGE_SIZE;
+    state.lastFilterKey = filterKey;
+  }
+
+  let items = listings.filter(l => {
+    const catOk = state.category === "all" || l.category === state.category;
+    const query = state.locationFilter.toLowerCase();
+    const searchOk = !query || l.location.toLowerCase().includes(query) || l.name.toLowerCase().includes(query);
+    const priceOk = l.price <= state.maxPrice;
+    return catOk && searchOk && priceOk;
+  });
+
+  if(state.sortByDistance && state.userCoords){
+    items = items.slice().sort((a,b) =>
+      haversine(state.userCoords.lat,state.userCoords.lng,a.lat,a.lng) -
+      haversine(state.userCoords.lat,state.userCoords.lng,b.lat,b.lng));
+  }
+
+  const grid = document.getElementById("listingsGrid");
+  document.getElementById("resultsCount").textContent = items.length + (items.length===1 ? " place" : " places");
+
+  if(items.length === 0){
+    grid.innerHTML = '<div class="no-results">Nothing matches that yet — try widening the price range or clearing the location.</div>';
+  } else {
+    const visible = items.slice(0, state.visibleCount || PAGE_SIZE);
+    let gridHTML = "";
+    let partnerGroup = 0;
+    visible.forEach((l, i) => {    
+      gridHTML += cardHTML(l, i < 10);
+      if(partners.length > 3 && (i + 1) % PAGE_SIZE === 0){
+        gridHTML += partnerStripHTML(partnerGroup);
+        partnerGroup++;
+      }
+    });
+    grid.innerHTML = gridHTML;
+  }
+
+  const loadMoreWrap = document.getElementById("loadMoreWrap");
+  loadMoreWrap.innerHTML = (items.length > 0 && items.length > (state.visibleCount || PAGE_SIZE))
+    ? `<button class="btn-ghost load-more-btn" onclick="loadMoreListings()">Show more places</button>`
+    : "";
+
+  renderCuratedRows();
+}
+
+const PAGE_SIZE = 10;
+function loadMoreListings(){
+  state.visibleCount = (state.visibleCount || PAGE_SIZE) + PAGE_SIZE;
+  renderListings();
+}
+
+function showSaved(){
+  const savedIds = getSaved();
+  const items = listings.filter(l => savedIds.includes(l.id));
+  document.getElementById("curatedRows").innerHTML = "";
+  document.getElementById("resultsTitle").textContent = "Saved places";
+  const grid = document.getElementById("listingsGrid");
+  grid.innerHTML = items.length
+    ? items.map(cardHTML).join("")
+    : '<div class="no-results">Nothing saved yet — tap the heart on any listing to keep it here.</div>';
+  document.getElementById("resultsCount").textContent = "";
+  document.getElementById("loadMoreWrap").innerHTML = "";
+  showView("view-home");
+  document.querySelectorAll(".bottom-nav .nav-item").forEach(b => b.classList.remove("active"));
+  document.getElementById("navSaved").classList.add("active");
+}
+
+function goHome(){
+  state.category = "all";
+  state.locationFilter = "";
+  state.sortByDistance = false;
+  document.getElementById("locationInput").value = "";
+  document.getElementById("resultsTitle").textContent = "All stays";
+  document.getElementById("searchPillLabel").textContent = "Start your search";
+  document.querySelectorAll(".icon-tab").forEach(c => c.classList.toggle("active", c.dataset.cat === "all"));
+  renderListings();
+  showView("view-home");
+  document.querySelectorAll(".bottom-nav .nav-item").forEach(b => b.classList.remove("active"));
+  document.getElementById("navExplore").classList.add("active");
+}
+
+function normalizePartnerLink(u){
+  u = (u || "").trim();
+  if(!u) return "";
+  if(/^https?:\/\//i.test(u)) return u;
+  if(/^[+\d][\d\s\-()]{6,}$/.test(u)) return "https://wa.me/" + u.replace(/\D/g, ""); // a bare phone number opens WhatsApp
+  return "https://" + u;
+}
+
+function partnerCardHTML(p){
+  const link = normalizePartnerLink(p.link);
+  return `
+    <div class="card" ${safeUrl(link) ? `data-link="${esc(safeUrl(link))}" onclick="window.open(this.dataset.link,'_blank','noopener')"` : ''}>
+      <div class="card-img">
+        <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+        <span class="badge sponsored">Partner</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${esc(p.name)}</div>
+        <div class="card-loc">${esc(p.location)}${p.note ? " — " + p.note : ""}</div>
+      </div>
+    </div>`;
+}
+
+// Shows a few partners at a time; called repeatedly while scrolling through
+// results so that with many advertisers (e.g. 4-8+), different ones get
+// shown each time instead of all crowding into the single top banner.
+function partnerStripHTML(groupIndex){
+  if(!partners || partners.length === 0) return "";
+  const perGroup = 3;
+  const start = (groupIndex * perGroup) % partners.length;
+  const group = [];
+  for(let i = 0; i < Math.min(perGroup, partners.length); i++){
+    group.push(partners[(start + i) % partners.length]);
+  }
+  return `
+    <div class="partners" style="grid-column:1/-1;margin:10px 0 20px;">
+      <div class="section-title">
+        <h2>Recommended for your trip</h2>
+        <span>Partner listings</span>
+      </div>
+      <div class="grid">
+        ${group.map(partnerCardHTML).join("")}
+      </div>
+    </div>`;
+}
+
+function renderPartners(){
+  const grid = document.getElementById("partnersGrid");
+  grid.innerHTML = "";
+  partners.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-img">
+        <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+        <span class="badge sponsored">Partner</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${esc(p.name)}</div>
+        <div class="card-loc">${esc(p.location)}${p.note ? " — " + p.note : ""}</div>
+      </div>`;
+    const link = normalizePartnerLink(p.link);
+    if(link){
+      card.addEventListener("click", () => window.open(link, "_blank"));
+    }
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- Filters ---------- */
+function filterCategory(cat){
+  state.category = cat;
+  state.sortByDistance = false;
+  document.querySelectorAll(".icon-tab").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
+  document.getElementById("resultsTitle").textContent = cat === "all" ? "All stays" : cat + "s in Uganda";
+  document.getElementById("searchPillLabel").textContent = cat === "all" ? "Start your search" : cat + "s";
+  document.getElementById("searchPanel").classList.remove("open");
+  renderListings();
+}
+
+function toggleSearchPanel(){
+  document.getElementById("searchPanel").classList.toggle("open");
+}
+
+function onLocationInput(val){
+  state.locationFilter = val;
+  const list = document.getElementById("autocompleteList");
+  if(!val){ list.style.display = "none"; renderListings(); return; }
+  const q = val.toLowerCase();
+  const areaMatches = locations.filter(loc => loc.toLowerCase().includes(q)).slice(0, 5);
+  const nameMatches = listings.filter(l => l.name.toLowerCase().includes(q)).slice(0, 5);
+  if(areaMatches.length === 0 && nameMatches.length === 0){ list.style.display = "none"; renderListings(); return; }
+  list.innerHTML =
+    nameMatches.map(l => `<div onclick="selectListingFromSearch(${l.id})">${isDiningCategory(l.category) ? "🍽️" : "🏨"} ${esc(l.name)} <span style="color:var(--text-soft);font-weight:400;">· ${esc(l.location)}</span></div>`).join("") +
+    areaMatches.map(m => `<div data-loc="${esc(m)}" onclick="selectLocation(this.dataset.loc)" style="color:var(--text-soft);font-size:13px;">📍 ${m}</div>`).join("");
+  list.style.display = "block";
+  renderListings();
+}
+
+function selectLocation(loc){
+  document.getElementById("locationInput").value = loc;
+  state.locationFilter = loc;
+  document.getElementById("autocompleteList").style.display = "none";
+  document.getElementById("searchPillLabel").textContent = loc;
+  document.getElementById("searchPanel").classList.remove("open");
+  renderListings();
+}
+
+function onPriceChange(){
+  const val = document.getElementById("priceRange").value;
+  state.maxPrice = Number(val);
+  document.getElementById("priceLabel").textContent = Number(val) >= 400000 ? "Any price" : "Up to " + Number(val).toLocaleString();
+  renderListings();
+}
+
+function applyFilters(){
+  document.getElementById("searchPanel").classList.remove("open");
+  renderListings();
+    document.getElementById("autocompleteList").style.display = "none";
+}
+
+function useMyLocation(){
+  if(!navigator.geolocation){ alert("Your browser doesn't support location — try searching by area instead."); return; }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      state.userCoords = {lat:pos.coords.latitude, lng:pos.coords.longitude};
+      state.sortByDistance = true;
+      state.locationFilter = "";
+      document.getElementById("locationInput").value = "";
+      document.getElementById("resultsTitle").textContent = "Closest to you";
+      document.getElementById("searchPillLabel").textContent = "Near you";
+      document.getElementById("searchPanel").classList.remove("open");
+      renderListings();
+    },
+    () => alert("Location wasn't shared — no problem, use the search box instead.")
+  );
+}
+
+/* ---------- Listing detail ---------- */
+let selectedRoomId = null;
+
+function openListing(id){
+  const l = listings.find(x => x.id === id);
+  currentListingId = id;
+  selectedRoomId = (l.rooms && l.rooms.length > 0) ? l.rooms[0].id : null;
+  const el = document.getElementById("listingDetailContent");
+
+  el.innerHTML = `
+    ${galleryHTML(l.images, l.name)}
+    <div class="detail-grid">
+      <div>
+        <div class="detail-head">
+          <div>
+            <h1>${esc(l.name)}</h1>
+            <div class="detail-loc">${esc(l.location)}${l.capacity ? ' · fits ' + l.capacity + ' guests' : ''}</div>
+            ${l.verified ? '<div class="verified-tag">✓ Verified by Fine Booking</div>' : ''}
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>About this place</h3>
+          <p>${esc(l.description)}</p>
+        </div>
+
+        ${ (!l.locationOnly && l.rooms && l.rooms.length > 0) ? `
+        <div class="detail-section">
+          <h3>Room types</h3>
+          <div id="roomTypeList">${roomTypeListHTML(l)}</div>
+        </div>` : ``}
+
+        <div class="detail-section">
+          <h3>Amenities</h3>
+          <div class="amenity-grid">
+            ${l.amenities.map(a => `<div class="amenity">${a}</div>`).join("")}
+          </div>
+        </div>
+
+        ${ (l.services && l.services.length > 0) ? `
+        <div class="detail-section">
+          <h3>Services</h3>
+          <div class="amenity-grid">
+            ${l.services.map(s => `<div class="amenity">${s}</div>`).join("")}
+          </div>
+        </div>` : ``}
+
+        <div class="detail-section">
+          <h3>Location</h3>
+          <div class="map-embed">
+            <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${l.lng-0.01}%2C${l.lat-0.006}%2C${l.lng+0.01}%2C${l.lat+0.006}&layer=mapnik&marker=${l.lat}%2C${l.lng}"></iframe>
+          </div>
+          <div class="directions-row">
+            <a class="btn-ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}">Get directions</a>
+            <button class="btn-ghost" data-name="${esc(l.name)}" onclick="shareListing(${l.id}, this.dataset.name)">Share this place</button>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Reviews</h3>
+          <div id="reviewsList"><p style="font-size:13.5px;color:var(--text-soft);">Loading reviews...</p></div>
+          <div style="margin-top:14px;">
+            <button class="btn-ghost" onclick="toggleReviewForm()">Write a review</button>
+            <div id="reviewFormBox" style="display:none;margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        ${ l.locationOnly ? `
+        <div class="booking-box">
+          <div style="font-weight:600;font-size:16px;margin-bottom:8px;">📍 Location only</div>
+          <p style="font-size:13.5px;color:var(--text-soft);">This place doesn't take bookings through Fine Booking — use directions to find it.</p>
+          <a class="btn-primary" style="display:block;text-align:center;width:100%;padding:12px;box-sizing:border-box;margin-top:10px;" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}">Get directions</a>
+        </div>` : `
+        <div class="booking-box" id="bookingBox">
+          ${bookingBoxHTML(l)}
+        </div>
+        ${contactButtonsHTML(l)}
+        ` }
+      </div>
+    </div>
+  `;
+  showView("view-listing");
+  history.replaceState(null, "", location.pathname + location.search + "#listing-" + l.id);
+  document.title = l.name + " — Fine Booking";
+  loadReviewsForListing(l.id);
+}
+
+let currentGalleryImages = [];
+let lightboxIndex = 0;
+
+// Swipeable photo slider (Airbnb-style): guests swipe straight on the
+// screen to browse every photo, no tap needed first. Tapping a slide
+// still opens the full lightbox for a closer look. No cap on photo count.
+function galleryHTML(images, name){
+  const imgs = (images && images.length) ? images : [""];
+  currentGalleryImages = imgs;
+  const slidesHTML = imgs.map((src, i) => `
+    <div class="photo-slide" onclick="openLightbox(${i})">
+      <img src="${src}" alt="${name || ''}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async">
+    </div>`).join("");
+  const navHTML = imgs.length > 1 ? `
+    <button type="button" class="slider-nav slider-prev" onclick="sliderStep(-1)" aria-label="Previous photo">‹</button>
+    <button type="button" class="slider-nav slider-next" onclick="sliderStep(1)" aria-label="Next photo">›</button>
+    <div class="slider-counter" id="sliderCounter">1 / ${imgs.length}</div>` : '';
+  return `<div class="slider-wrap">
+    <div class="photo-slider" id="photoSlider" onscroll="updateSliderCounter()">${slidesHTML}</div>
+    ${navHTML}
+  </div>`;
+}
+
+function sliderStep(dir){
+  const el = document.getElementById("photoSlider");
+  if(!el) return;
+  el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
+}
+
+function updateSliderCounter(){
+  const el = document.getElementById("photoSlider");
+  const counter = document.getElementById("sliderCounter");
+  if(!el || !counter || !currentGalleryImages.length) return;
+  const idx = Math.round(el.scrollLeft / Math.max(el.clientWidth, 1));
+  counter.textContent = (idx + 1) + " / " + currentGalleryImages.length;
+}
+
+function openLightbox(index){
+  if(!currentGalleryImages.length) return;
+  lightboxIndex = index;
+  renderLightbox();
+}
+function renderLightbox(){
+  let box = document.getElementById("lightboxOverlay");
+  if(!box){
+    box = document.createElement("div");
+    box.id = "lightboxOverlay";
+    box.className = "lightbox";
+    document.body.appendChild(box);
+  }
+  box.innerHTML = `
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    ${currentGalleryImages.length > 1 ? '<button class="lightbox-nav lightbox-prev" onclick="lightboxStep(-1)">‹</button>' : ''}
+    <img src="${currentGalleryImages[lightboxIndex]}" alt="">
+    ${currentGalleryImages.length > 1 ? '<button class="lightbox-nav lightbox-next" onclick="lightboxStep(1)">›</button>' : ''}
+    <div class="lightbox-counter">${lightboxIndex + 1} / ${currentGalleryImages.length}</div>
+  `;
+  box.style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+function lightboxStep(dir){
+  lightboxIndex = (lightboxIndex + dir + currentGalleryImages.length) % currentGalleryImages.length;
+  renderLightbox();
+}
+function closeLightbox(){
+  const box = document.getElementById("lightboxOverlay");
+  if(box) box.style.display = "none";
+  document.body.style.overflow = "";
+}
+
+function contactButtonsHTML(l){
+  if(!l.ownerPhone) return "";
+  const phone = l.ownerPhone.replace(/[^0-9]/g, "");
+  const waMsg = encodeURIComponent("Hi, I'm interested in " + l.name + " (" + l.location + ") on Fine Booking.");
+  return `
+    <div style="display:flex;gap:10px;margin-top:12px;">
+      <a class="btn-ghost" style="flex:1;text-align:center;padding:11px;box-sizing:border-box;" href="tel:+${phone}">📞 Call</a>
+      <a class="btn-ghost" style="flex:1;text-align:center;padding:11px;box-sizing:border-box;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${phone}?text=${waMsg}">WhatsApp</a>
+    </div>`;
+}
+
+function shareListing(id, name){
+  const url = location.origin + location.pathname + "#listing-" + id;
+  if(navigator.share){
+    navigator.share({ title: name + " — Fine Booking", url }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(url).then(() => alert("Link copied — paste it anywhere to share " + name + "."));
+  }
+}
+
+// Each room gets its own proper card: photo + name + capacity, and a price
+// ONLY if one was set — leave a room's price blank/0 in Admin for an
+// apartment-style "Bedroom 1 / Kitchen" labeled photo with no separate price.
+function roomTypeListHTML(l){
+  const cards = l.rooms.map(r => {
+    const img = r.image || l.images[0] || "";
+    const priced = r.price && r.price > 0;
+    const imgOnclick = img ? `event.stopPropagation();viewRoomPhoto('${img.replace(/'/g,"\\'")}')` : "";
+    return `
+    <div class="room-card ${selectedRoomId === r.id ? 'selected' : ''}" onclick="selectRoom(${l.id}, '${r.id}')">
+      <div class="room-card-img" onclick="${imgOnclick}">
+        <img src="${esc(img)}" alt="${esc(r.name)}" loading="lazy" decoding="async">
+      </div>
+      <div class="room-card-body">
+        <div class="room-card-name">${esc(r.name)}</div>
+        <div class="room-card-cap">Fits ${r.capacity} guests</div>
+        ${priced ? `<div class="room-card-price">${formatUGX(r.price)}</div>` : ``}
+      </div>
+    </div>`;
+  }).join("");
+  return `<div class="room-grid">${cards}</div>`;
+}
+
+function viewRoomPhoto(src){
+  if(!src) return;
+  let box = document.getElementById("lightboxOverlay");
+  if(!box){
+    box = document.createElement("div");
+    box.id = "lightboxOverlay";
+    box.className = "lightbox";
+    document.body.appendChild(box);
+  }
+  box.innerHTML = `<button class="lightbox-close" onclick="closeLightbox()">✕</button><img src="${src}" alt="">`;
+  box.style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function selectRoom(listingId, roomId){
+  selectedRoomId = roomId;
+  const l = listings.find(x => x.id === listingId);
+  document.getElementById("roomTypeList").innerHTML = roomTypeListHTML(l);
+  document.getElementById("bookingBox").innerHTML = bookingBoxHTML(l);
+}
+
+function bookingBoxHTML(l){
+  if(l.basic){
+    const waNumber = "256702737295";
+    const waMsg = encodeURIComponent("Hi, I'm interested in " + l.name + " (" + l.location + ") on Fine Booking.");
+    return `
+      <div class="price-line" style="font-size:16px;">Details coming soon</div>
+      <a class="btn-primary" style="display:block;text-align:center;width:100%;padding:12px;box-sizing:border-box;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${waNumber}?text=${waMsg}">Enquire on WhatsApp</a>
+      <a class="btn-ghost" style="display:flex;justify-content:center;width:100%;padding:12px;box-sizing:border-box;margin-top:8px;" href="tel:+${waNumber}">📞 Call us instead</a>
+      <p class="response-note">We haven't confirmed pricing or photos for this place yet — message or call and we'll follow up.</p>`;
+  }
+  const room = (l.rooms && l.rooms.length > 0) ? l.rooms.find(r => r.id === selectedRoomId) : null;
+  const price = room ? room.price : l.price;
+  const priceNote = room ? ` <span style="font-weight:400;color:var(--text-soft);">(${esc(room.name)})</span>` : "";
+  const priceLine = price != null
+    ? `${formatUGX(price)}${priceNote} <span>/ ${isDiningCategory(l.category) ? "person" : "night"}</span>`
+    : `See price on their site`;
+  if(l.hasOwnSystem){
+    return `
+      <div class="price-line">${priceLine}</div>
+      <button class="btn-primary" style="width:100%;padding:12px;" data-url="${esc(safeUrl(l.externalBookingUrl))}" onclick="window.open(this.dataset.url,'_blank','noopener')">Book on their site</button>
+      <p class="response-note">This host uses their own booking and payment system — you'll complete everything there.</p>`;
+  }
+  const isTable = l.bookingType === "table";
+  const noteHTML = l.reservationNote ? `<p style="font-size:13px;color:var(--text-soft);margin:0 0 10px;">${l.reservationNote}</p>` : "";
+  return `
+    <div class="price-line">${priceLine}</div>
+    ${noteHTML}
+    <button class="btn-primary" style="width:100%;padding:12px;" onclick="startBooking(${l.id})">${isTable ? "Reserve a table" : "Request to book"}</button>
+    <p class="response-note">Free to request. Nothing is charged, and it's not confirmed until we check with the host.</p>`;
+}
+
+/* ---------- Booking form ---------- */
+let currentBookingRoom = null;
+
+function startBooking(id){
+  const l = listings.find(x => x.id === id);
+  currentListingId = id;
+  currentBookingRoom = (l.rooms && l.rooms.length > 0) ? l.rooms.find(r => r.id === selectedRoomId) : null;
+  const isTable = l.bookingType === "table";
+  document.getElementById("listingIdField").value = l.name + (currentBookingRoom ? " — " + currentBookingRoom.name : "");
+  document.getElementById("bookingSubtitle").textContent = l.name + (currentBookingRoom ? " — " + currentBookingRoom.name : "") + " · " + l.location;
+  document.getElementById("bookingBackLink").onclick = () => { openListing(id); return false; };
+  document.getElementById("bookingForm").reset();
+
+  document.getElementById("bookingFormTitle").textContent = isTable ? "Reserve a table" : "Request to book";
+  document.getElementById("bookingSubmitBtn").textContent = isTable ? "Send reservation" : "Send request";
+  document.getElementById("checkInLabel").textContent = isTable ? "Date" : "Check-in";
+  document.getElementById("guestCountLabel").textContent = isTable ? "Party size" : "Guests";
+  document.getElementById("checkOutField").style.display = isTable ? "none" : "block";
+  document.getElementById("checkOut").required = !isTable;
+  document.getElementById("roomCountField").style.display = isTable ? "none" : "block";
+  document.getElementById("reservationTimeField").style.display = isTable ? "block" : "none";
+  document.getElementById("purposeField").style.display = isTable ? "none" : "block";
+
+  const noteBanner = document.getElementById("reservationNoteBanner");
+  if(l.reservationNote){
+    noteBanner.textContent = l.reservationNote;
+    noteBanner.style.display = "block";
+  } else {
+    noteBanner.style.display = "none";
+  }
+
+  updateEstimate();
+  showView("view-booking");
+}
+
+function nightsBetween(inDate, outDate){
+  const a = new Date(inDate), b = new Date(outDate);
+  const diff = (b - a) / (1000*60*60*24);
+  return diff > 0 ? diff : 0;
+}
+
+function updateEstimate(){
+  const l = listings.find(x => x.id === currentListingId);
+  if(!l) return;
+  const box = document.getElementById("summaryBox");
+
+  if(l.bookingType === "table"){
+    const date = document.getElementById("checkIn").value;
+    const time = document.getElementById("reservationTime").value;
+    const party = document.getElementById("guestCount").value || 1;
+    if(!date){
+      box.innerHTML = `<div>Select a date to continue</div>`;
+      return;
+    }
+    box.innerHTML = `
+      <div><span>${esc(l.name)}</span><b>${esc(l.location)}</b></div>
+      <div><span>Date</span><b>${date}</b></div>
+      ${time ? `<div><span>Time</span><b>${time}</b></div>` : ``}
+      <div><span>Party size</span><b>${party}</b></div>
+    `;
+    return;
+  }
+
+  const unitPrice = currentBookingRoom ? currentBookingRoom.price : l.price;
+  const checkIn = document.getElementById("checkIn").value;
+  const checkOut = document.getElementById("checkOut").value;
+  const roomCount = Number(document.getElementById("roomCount").value || 1);
+  const nights = nightsBetween(checkIn, checkOut);
+  const total = nights * roomCount * unitPrice;
+
+  if(nights <= 0){
+    box.innerHTML = `<div>Select your dates to see an estimate</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div><span>${esc(l.name)}</span><b>${esc(l.location)}</b></div>
+    ${currentBookingRoom ? `<div><span>Room type</span><b>${esc(currentBookingRoom.name)}</b></div>` : ``}
+    <div><span>Nights</span><b>${nights}</b></div>
+    <div><span>Rooms</span><b>${roomCount}</b></div>
+    <div><span>Estimated total</span><b>${formatUGX(total)}</b></div>
+  `;
+}
+
+function isDiningCategory(cat){
+  return cat === "Restaurant" || cat === "Cafe";
+}
+
+function bookingDatesLabel(b){
+  if(b.bookingType === "table"){
+    return b.checkIn + (b.reservationTime ? " at " + b.reservationTime : "");
+  }
+  return b.checkIn + " → " + b.checkOut;
+}
+
+function generateReference(){
+  const rand = Math.floor(1000 + Math.random()*9000);
+  return "FB-" + new Date().getFullYear() + "-" + rand;
+}
+
+/* --- Partners (Recommended banner): same Firestore-with-local-fallback pattern --- */
+async function fetchPartnersData(){
+  if(firebaseReady){
+    try{
+      const snap = await db.collection("partners").get();
+      return snap.docs.map(d => d.data());
+    }catch(err){ console.log("Firestore partners read failed, using local storage instead.", err); }
+  }
+  try{ return JSON.parse(localStorage.getItem("fb_partners") || "[]"); }catch(e){ return []; }
+}
+
+async function persistPartner(partner){
+  if(firebaseReady){
+    try{ await db.collection("partners").doc(String(partner.id)).set(partner); return; }
+    catch(err){ console.log("Firestore partner write failed, saving locally instead.", err); }
+  }
+  let local = [];
+  try{ local = JSON.parse(localStorage.getItem("fb_partners") || "[]"); }catch(e){}
+  const idx = local.findIndex(x => x.id === partner.id);
+  if(idx >= 0) local[idx] = partner; else local.push(partner);
+  localStorage.setItem("fb_partners", JSON.stringify(local));
+}
+
+async function removePartner(id){
+  if(firebaseReady){
+    try{ await db.collection("partners").doc(String(id)).delete(); return; }
+    catch(err){ console.log("Firestore partner delete failed, updating locally instead.", err); }
+  }
+  let local = [];
+  try{ local = JSON.parse(localStorage.getItem("fb_partners") || "[]"); }catch(e){}
+  localStorage.setItem("fb_partners", JSON.stringify(local.filter(x => x.id !== id)));
+}
+
+async function refreshPartners(){
+  const saved = await fetchPartnersData();
+  saved.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  partnersAreSamples = saved.length === 0;
+  partners = partnersAreSamples ? samplePartners.slice() : saved;
+  renderPartners();
+  renderPartnersAdmin();
+}
+
+function renderPartnersAdmin(){
+  const el = document.getElementById("partnersAdminList");
+  if(!el) return;
+  if(partnersAreSamples){
+    el.innerHTML = '<p style="color:var(--text-soft);font-size:13.5px;">The banner is currently showing sample partners. As soon as you save your first real partner, the samples disappear and only your real partners show.</p>';
+    return;
+  }
+  el.innerHTML = partners.map(p => `
+    <div style="display:flex;align-items:center;gap:14px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+      <img src="${esc(p.image)}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--bg-soft);" loading="lazy" decoding="async">
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:14.5px;">${esc(p.name)}</div>
+        <div style="font-size:13px;color:var(--text-soft);">${esc(p.location)}${p.note ? " · " + p.note : ""}</div>
+      </div>
+      <button class="btn-ghost" onclick="editPartner(${p.id})">Edit</button>
+      <button class="btn-ghost" onclick="deletePartner(${p.id})">Delete</button>
+    </div>
+  `).join("");
+}
+
+function resetPartnerForm(){
+  document.getElementById("partnerForm").reset();
+  document.getElementById("partnerEditId").value = "";
+  document.getElementById("partnerFormTitle").textContent = "Add a partner";
+}
+
+async function savePartnerFromAdmin(e){
+  e.preventDefault();
+  const editId = document.getElementById("partnerEditId").value;
+  const existing = editId ? partners.find(x => x.id === Number(editId)) : null;
+  const partner = {
+    id: editId ? Number(editId) : Date.now(),
+    name: document.getElementById("partnerName").value.trim(),
+    location: document.getElementById("partnerLocation").value.trim(),
+    note: document.getElementById("partnerNote").value.trim(),
+    image: document.getElementById("partnerImage").value.trim(),
+    link: document.getElementById("partnerLink").value.trim(),
+    createdAt: existing && existing.createdAt ? existing.createdAt : Date.now()
+  };
+  await persistPartner(partner);
+  await refreshPartners();
+  resetPartnerForm();
+  alert("Partner saved — " + (firebaseReady ? "live on the site now." : "visible on this browser for now (connect Firebase to make it live for everyone)."));
+}
+
+function editPartner(id){
+  const p = partners.find(x => x.id === id);
+  if(!p) return;
+  document.getElementById("partnerEditId").value = p.id;
+  document.getElementById("partnerFormTitle").textContent = "Edit partner";
+  document.getElementById("partnerName").value = p.name;
+  document.getElementById("partnerLocation").value = p.location;
+  document.getElementById("partnerNote").value = p.note || "";
+  document.getElementById("partnerImage").value = p.image;
+  document.getElementById("partnerLink").value = p.link || "";
+  document.getElementById("partnerName").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+async function deletePartner(id){
+  if(!confirm("Remove this partner from the banner?")) return;
+  await removePartner(id);
+  await refreshPartners();
+}
+
+/* --- Booking requests: same Firestore-with-local-fallback pattern as listings --- */
+async function persistBooking(booking){
+  if(firebaseReady){
+    try{ await db.collection("bookings").doc(booking.reference).set(booking); return; }
+    catch(err){ console.log("Firestore booking write failed, saving locally instead.", err); }
+  }
+  const local = fetchLocalBookings();
+  local.push(booking);
+  localStorage.setItem("fb_bookings", JSON.stringify(local));
+}
+
+function fetchLocalBookings(){
+  try{ return JSON.parse(localStorage.getItem("fb_bookings") || "[]"); }catch(e){ return []; }
+}
+
+async function fetchBookingByReference(reference){
+  if(firebaseReady){
+    try{
+      const doc = await db.collection("bookings").doc(reference).get();
+      return doc.exists ? doc.data() : null;
+    }catch(err){ console.log("Firestore booking lookup failed, checking local storage.", err); }
+  }
+  return fetchLocalBookings().find(b => b.reference === reference) || null;
+}
+
+async function fetchAllBookings(){
+  if(firebaseReady){
+    try{
+      const snap = await db.collection("bookings").orderBy("createdAt", "desc").get();
+      return snap.docs.map(d => d.data());
+    }catch(err){ console.log("Firestore bookings read failed, using local storage instead.", err); }
+  }
+  return fetchLocalBookings().slice().reverse();
+}
+
+async function updateBookingStatus(reference, status){
+  if(firebaseReady){
+    try{ await db.collection("bookings").doc(reference).update({ status }); return; }
+    catch(err){ console.log("Firestore status update failed, updating locally instead.", err); }
+  }
+  const local = fetchLocalBookings();
+  const idx = local.findIndex(b => b.reference === reference);
+  if(idx >= 0){ local[idx].status = status; localStorage.setItem("fb_bookings", JSON.stringify(local)); }
+}
+
+/* --- Reviews: same Firestore-with-local-fallback pattern as bookings/partners --- */
+async function fetchReviewsForListing(listingId){
+  if(firebaseReady){
+    try{
+      const snap = await db.collection("reviews").where("listingId", "==", listingId).get();
+      return snap.docs.map(d => d.data()).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+    }catch(err){ console.log("Firestore reviews read failed, using local storage instead.", err); }
+  }
+  let local = [];
+  try{ local = JSON.parse(localStorage.getItem("fb_reviews") || "[]"); }catch(e){}
+  return local.filter(r => r.listingId === listingId).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+}
+
+async function persistReview(review){
+  if(firebaseReady){
+    try{ await db.collection("reviews").add(review); return; }
+    catch(err){ console.log("Firestore review write failed, saving locally instead.", err); }
+  }
+  let local = [];
+  try{ local = JSON.parse(localStorage.getItem("fb_reviews") || "[]"); }catch(e){}
+  local.push(review);
+  localStorage.setItem("fb_reviews", JSON.stringify(local));
+}
+
+function starsHTML(rating){
+  const full = Math.round(rating);
+  return "★".repeat(full) + "☆".repeat(5 - full);
+}
+
+async function loadReviewsForListing(listingId){
+  const box = document.getElementById("reviewsList");
+  if(!box) return;
+  const reviews = await fetchReviewsForListing(listingId);
+  if(reviews.length === 0){
+    box.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">No reviews yet — be the first to share how your stay/meal went.</p>';
+    return;
+  }
+  const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+  box.innerHTML = `
+    <div style="font-weight:600;font-size:15px;margin-bottom:10px;">${avg.toFixed(1)} <span style="color:var(--gold);">${starsHTML(avg)}</span> <span style="font-weight:400;color:var(--text-soft);font-size:13px;">(${reviews.length} review${reviews.length===1?"":"s"})</span></div>
+    ${reviews.map(r => `
+      <div style="border-top:1px solid var(--border);padding:10px 0;">
+        <div style="font-weight:600;font-size:13.8px;">${esc(r.guestName)} <span style="color:var(--gold);font-weight:400;">${starsHTML(r.rating)}</span></div>
+        <p style="font-size:13.5px;color:var(--text-soft);margin:4px 0 0;">${esc(r.comment)}</p>
+      </div>
+    `).join("")}
+  `;
+}
+
+function toggleReviewForm(){
+  const box = document.getElementById("reviewFormBox");
+  const isOpen = box.style.display === "block";
+  if(isOpen){ box.style.display = "none"; return; }
+  box.innerHTML = `
+    <div class="form-field full" style="margin-bottom:10px;">
+      <label>Your name</label>
+      <input type="text" id="reviewName">
+    </div>
+    <div class="form-field full" style="margin-bottom:10px;">
+      <label>Rating</label>
+      <select id="reviewRating">
+        <option value="5">★★★★★ Excellent</option>
+        <option value="4">★★★★☆ Good</option>
+        <option value="3">★★★☆☆ Okay</option>
+        <option value="2">★★☆☆☆ Poor</option>
+        <option value="1">★☆☆☆☆ Bad</option>
+      </select>
+    </div>
+    <div class="form-field full" style="margin-bottom:10px;">
+      <label>Your review</label>
+      <textarea id="reviewComment" placeholder="How was your stay or meal?"></textarea>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:11px;" onclick="submitReview(${currentListingId})">Submit review</button>
+  `;
+  box.style.display = "block";
+}
+
+async function submitReview(listingId){
+  const name = document.getElementById("reviewName").value.trim();
+  const comment = document.getElementById("reviewComment").value.trim();
+  const rating = Number(document.getElementById("reviewRating").value);
+  if(!name || !comment){ alert("Please add your name and a short review."); return; }
+
+  await persistReview({ listingId, guestName: name, rating, comment, createdAt: Date.now() });
+  document.getElementById("reviewFormBox").style.display = "none";
+  loadReviewsForListing(listingId);
+}
+
+function statusBadgeHTML(status){
+  const colors = {
+    pending: { bg: "#FDF3E3", fg: "#9A6B1E", label: "Pending" },
+    confirmed: { bg: "var(--accent-soft)", fg: "var(--accent-dark)", label: "Confirmed" },
+    declined: { bg: "#F1F1F1", fg: "#6B6259", label: "Declined" }
+  };
+  const c = colors[status] || colors.pending;
+  return `<span style="display:inline-block;background:${c.bg};color:${c.fg};font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;">${c.label}</span>`;
+}
+
+async function trackBooking(){
+  const refInput = document.getElementById("trackRefInput");
+  const box = document.getElementById("trackResultBox");
+  const reference = refInput.value.trim().toUpperCase();
+  if(!reference){ box.innerHTML = ""; return; }
+
+  box.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">Checking...</p>';
+  const booking = await fetchBookingByReference(reference);
+
+  if(!booking){
+    box.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">No request found with that code — double check it matches exactly what you were given.</p>';
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="summary-box">
+      <div><span>Reference</span><b>${esc(booking.reference)}</b></div>
+      <div><span>Place</span><b>${esc(booking.listingName)}</b></div>
+      <div><span>Location</span><b>${esc(booking.location)}</b></div>
+      <div><span>${booking.bookingType === "table" ? "Date" : "Dates"}</span><b>${bookingDatesLabel(booking)}</b></div>
+      <div><span>Status</span><b>${statusBadgeHTML(booking.status)}</b></div>
+    </div>
+    <p class="response-note">Status updates as soon as we've confirmed with the host — check back, or wait for our WhatsApp/email message.</p>
+  `;
+}
+
+async function generateUniqueReference(){
+  for(let i = 0; i < 5; i++){
+    const candidate = generateReference();
+    const existing = await fetchBookingByReference(candidate);
+    if(!existing) return candidate;
+  }
+  return generateReference() + "-" + Math.floor(Math.random()*100); // extremely unlikely fallback
+}
+
+async function submitBooking(e){
+  e.preventDefault();
+  const l = listings.find(x => x.id === currentListingId);
+  const isTable = l.bookingType === "table";
+  currentReference = await generateUniqueReference();
+
+  const payload = {
+    access_key: (l.web3formsKey && l.web3formsKey.trim()) ? l.web3formsKey.trim() : WEB3FORMS_ACCESS_KEY,
+    subject: (isTable ? "New table reservation — " : "New booking request — ") + l.name,
+    reference: currentReference,
+    listing: l.name,
+    location: l.location,
+    booking_type: isTable ? "Table reservation" : "Stay booking",
+    reservation_terms: l.reservationNote || "",
+    guest_name: document.getElementById("guestName").value,
+    guest_phone: document.getElementById("guestPhone").value,
+    guest_email: document.getElementById("guestEmail").value,
+    special_requests: document.getElementById("specialRequests").value
+  };
+  if(isTable){
+    payload.reservation_date = document.getElementById("checkIn").value;
+    payload.reservation_time = document.getElementById("reservationTime").value;
+    payload.party_size = document.getElementById("guestCount").value;
+  } else {
+    payload.check_in = document.getElementById("checkIn").value;
+    payload.check_out = document.getElementById("checkOut").value;
+    payload.guests = document.getElementById("guestCount").value;
+    payload.rooms = document.getElementById("roomCount").value;
+    payload.purpose = document.getElementById("purpose").value;
+  }
+
+  try{
+    // Replace WEB3FORMS_ACCESS_KEY above with your real key from web3forms.com
+    await fetch("https://api.web3forms.com/submit", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+  }catch(err){
+    console.log("Form submission error (demo mode, no live key set):", err);
+  }
+
+  // Also save it as a trackable booking record, separate from the email
+  // notification above — this is what powers "track my booking" for the
+  // guest and the Booking requests table in Admin.
+  await persistBooking({
+    reference: currentReference,
+    listingId: String(l.id),
+    listingName: l.name,
+    location: l.location,
+    bookingType: isTable ? "table" : "stay",
+    guestName: payload.guest_name,
+    guestPhone: payload.guest_phone,
+    guestEmail: payload.guest_email,
+    checkIn: isTable ? payload.reservation_date : payload.check_in,
+    checkOut: isTable ? "" : payload.check_out,
+    reservationTime: isTable ? payload.reservation_time : "",
+    guests: isTable ? payload.party_size : payload.guests,
+    rooms: isTable ? "" : payload.rooms,
+    status: "pending",
+    createdAt: Date.now(),
+    ...(window.fbUser ? { guestUid: window.fbUser.uid } : {})
+  });
+
+  document.getElementById("refCodeDisplay").textContent = currentReference;
+  showView("view-confirmation");
+}
+
+/* ---------- Admin panel ---------- */
+let adminUnlocked = false;
+
+function isDefaultId(id){
+  return defaultListings.some(l => l.id === id);
+}
+
+/* --- Data layer: Firestore when connected, this browser's storage otherwise --- */
+async function fetchCustomListings(){
+  if(firebaseReady){
+    try{
+      const snap = await db.collection("listings").get();
+      return snap.docs.map(d => d.data());
+    }catch(err){ console.log("Firestore read failed, using local storage instead.", err); }
+  }
+  try{ return JSON.parse(localStorage.getItem("fb_custom_listings") || "[]"); }catch(e){ return []; }
+}
+
+async function fetchOverrides(){
+  if(firebaseReady){
+    try{
+      const doc = await db.collection("meta").doc("overrides").get();
+      return doc.exists ? doc.data() : {};
+    }catch(err){ console.log("Firestore read failed, using local storage instead.", err); }
+  }
+  try{ return JSON.parse(localStorage.getItem("fb_listing_overrides") || "{}"); }catch(e){ return {}; }
+}
+
+async function persistListing(listing){
+  if(firebaseReady){
+    try{ await db.collection("listings").doc(String(listing.id)).set(listing); return; }
+    catch(err){ console.log("Firestore write failed, saving locally instead.", err); }
+  }
+  const custom = await fetchLocalCustomListings();
+  const idx = custom.findIndex(l => l.id === listing.id);
+  if(idx >= 0) custom[idx] = listing; else custom.push(listing);
+  localStorage.setItem("fb_custom_listings", JSON.stringify(custom));
+}
+
+async function persistManyListings(arr){
+  if(firebaseReady){
+    try{
+      const batch = db.batch();
+      arr.forEach(l => batch.set(db.collection("listings").doc(String(l.id)), l));
+      await batch.commit();
+      return;
+    }catch(err){ console.log("Firestore batch write failed, saving locally instead.", err); }
+  }
+  const custom = await fetchLocalCustomListings();
+  localStorage.setItem("fb_custom_listings", JSON.stringify(custom.concat(arr)));
+}
+
+async function removeListing(id){
+  if(firebaseReady){
+    try{ await db.collection("listings").doc(String(id)).delete(); return; }
+    catch(err){ console.log("Firestore delete failed, updating locally instead.", err); }
+  }
+  const custom = await fetchLocalCustomListings();
+  localStorage.setItem("fb_custom_listings", JSON.stringify(custom.filter(l => l.id !== id)));
+}
+
+async function persistOverride(id, fields){
+  if(firebaseReady){
+    try{ await db.collection("meta").doc("overrides").set({ [id]: fields }, { merge: true }); return; }
+    catch(err){ console.log("Firestore write failed, saving locally instead.", err); }
+  }
+  const overrides = await fetchLocalOverrides();
+  overrides[id] = fields;
+  localStorage.setItem("fb_listing_overrides", JSON.stringify(overrides));
+}
+
+function fetchLocalCustomListings(){
+  try{ return JSON.parse(localStorage.getItem("fb_custom_listings") || "[]"); }catch(e){ return []; }
+}
+function fetchLocalOverrides(){
+  try{ return JSON.parse(localStorage.getItem("fb_listing_overrides") || "{}"); }catch(e){ return {}; }
+}
+
+async function refreshAllListings(){
+  const [custom, overrides] = await Promise.all([fetchCustomListings(), fetchOverrides()]);
+  const defaultsApplied = defaultListings
+    .map(l => overrides[l.id] ? {...l, ...overrides[l.id]} : l)
+    .filter(l => !(overrides[l.id] && overrides[l.id].hidden));
+  listings = defaultsApplied.concat(custom);
+  locations.length = 0;
+  locations.push(...new Set(listings.map(l => l.location)));
+  renderListings();
+}
+
+async function renderFirebaseStatusBanner(){
+  const el = document.getElementById("firebaseStatusBanner");
+  if(!el) return;
+
+  if(!firebaseReady){
+    el.style.background = "#FDEBEE";
+    el.style.color = "#C22F42";
+    el.textContent = "✕ Not connected — " + firebaseStatusReason + " Saving to this browser only.";
+    return;
+  }
+
+  el.style.background = "var(--bg-soft)";
+  el.style.color = "var(--text-soft)";
+  el.textContent = "Checking Firestore connection...";
+
+  try{
+    // Real permission test: try an actual write and delete against Firestore.
+    const testRef = db.collection("meta").doc("connection_test");
+    await testRef.set({ checked: Date.now() });
+    await testRef.delete();
+    el.style.background = "var(--accent-soft)";
+    el.style.color = "var(--accent-dark)";
+    el.textContent = "✓ Connected to Firebase — listings save live for everyone.";
+  }catch(err){
+    el.style.background = "#FDEBEE";
+    el.style.color = "#C22F42";
+    if(err.code === "permission-denied"){
+      el.textContent = "✕ Firebase project found, but Firestore rules are blocking read/write. Go to Firebase Console → Firestore Database → Rules, and allow read/write. Saving to this browser only for now.";
+    } else {
+      el.textContent = "✕ Firestore error: " + err.message + " Saving to this browser only.";
+    }
+  }
+}
+
+function openAdmin(){
+  showView("view-admin");
+  if(adminUnlocked){
+    document.getElementById("adminLoginBox").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+    renderFirebaseStatusBanner();
+    renderAdminTable();
+    renderBookingsTable();
+    renderSubmissionsTable();
+  }
+}
+async function checkAdminPassword(){
+  const email = document.getElementById("adminEmailInput").value.trim();
+  const pass = document.getElementById("adminPasswordInput").value;
+  if(!auth){ alert("Login isn't available. Firebase isn't connected."); return; }
+  try{
+    const cred = await auth.signInWithEmailAndPassword(email, pass);
+    if(!(await fbIsAdmin(cred.user))){ await auth.signOut(); alert("This account is not an admin."); return; }
+    unlockAdmin();
+  }catch(err){
+    alert("That email or password isn't right.");
+  }
+}
+function unlockAdmin(){
+  adminUnlocked = true;
+  document.getElementById("adminLoginBox").style.display = "none";
+  document.getElementById("adminPanel").style.display = "block";
+  renderFirebaseStatusBanner();
+  renderAdminTable();
+  renderBookingsTable();
+  renderSubmissionsTable();
+}
+if(auth){
+  auth.onAuthStateChanged(u => {
+    if(u && !adminUnlocked && location.hash === "#" + SECRET_ADMIN_TOKEN) fbIsAdmin(u).then(ok => { if(ok) unlockAdmin(); });
+  });
+}
+
+async function renderBookingsTable(){
+  const el = document.getElementById("bookingsTable");
+  const badge = document.getElementById("pendingCountBadge");
+  const allBookings = await fetchAllBookings();
+
+  const pendingCount = allBookings.filter(b => b.status === "pending" || !b.status).length;
+  badge.innerHTML = pendingCount > 0
+    ? `<span style="background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;vertical-align:middle;">${pendingCount} pending</span>`
+    : "";
+
+  const statusFilter = document.getElementById("bookingsStatusFilter").value;
+  const timeFilter = document.getElementById("bookingsTimeFilter").value;
+  const today = new Date().toISOString().slice(0, 10);
+
+  const bookings = allBookings.filter(b => {
+    const statusOk = statusFilter === "all" || (b.status || "pending") === statusFilter;
+    const timeOk = timeFilter === "all" || (timeFilter === "upcoming" ? b.checkIn >= today : b.checkIn < today);
+    return statusOk && timeOk;
+  });
+
+  if(allBookings.length === 0){
+    el.innerHTML = '<p style="color:var(--text-soft);font-size:14px;">No booking requests yet.</p>';
+    return;
+  }
+  if(bookings.length === 0){
+    el.innerHTML = '<p style="color:var(--text-soft);font-size:14px;">No requests match that filter.</p>';
+    return;
+  }
+
+  el.innerHTML = bookings.map(b => `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;">
+        <div>
+          <div style="font-weight:600;font-size:14.5px;">${esc(b.listingName)} <span style="font-weight:400;color:var(--text-soft);font-size:12.5px;">· ${esc(b.reference)}</span></div>
+          <div style="font-size:13px;color:var(--text-soft);margin-top:2px;">${esc(b.guestName)} · ${esc(b.guestPhone)}${b.guestEmail ? " · " + b.guestEmail : ""}</div>
+          <div style="font-size:13px;color:var(--text-soft);margin-top:2px;">${b.bookingType === "table" ? (bookingDatesLabel(b) + " · " + b.guests + " guests") : (b.checkIn + " → " + b.checkOut + " · " + b.guests + " guests · " + b.rooms + " room(s)")}</div>
+        </div>
+        <select data-ref="${esc(b.reference)}" onchange="updateBookingStatus(this.dataset.ref, this.value).then(renderBookingsTable)" style="border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13px;height:fit-content;">
+          <option value="pending" ${(!b.status || b.status === "pending") ? "selected" : ""}>Pending</option>
+          <option value="confirmed" ${b.status === "confirmed" ? "selected" : ""}>Confirmed</option>
+          <option value="declined" ${b.status === "declined" ? "selected" : ""}>Declined</option>
+        </select>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ---------- One-time location fix ---------- */
+async function reverseGeocode(lat, lng){
+  const url = "https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng + "&zoom=14&addressdetails=1";
+  const res = await fetch(url, { headers: { "Accept-Language": "en" } });
+  if(!res.ok) throw new Error("Reverse geocode failed (" + res.status + ")");
+  const data = await res.json();
+  const addr = data.address || {};
+  // Prefer the most specific real-world area name available, in order.
+  const area = addr.suburb || addr.neighbourhood || addr.town || addr.village || addr.city_district || addr.city || addr.county;
+  const city = addr.city || addr.town || addr.county;
+  if(area && city && area !== city){
+    return area + ", " + city;
+  }
+  return area || city || null;
+}
+
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+async function fixAllListingLocations(){
+  const btn = document.getElementById("fixLocationsBtn");
+  const progressEl = document.getElementById("fixLocationsProgress");
+  btn.disabled = true;
+  btn.textContent = "Running...";
+
+  // Work on every listing currently loaded (defaults + overrides + custom),
+  // same list the site actually shows.
+  const targets = listings.filter(l => typeof l.lat === "number" && typeof l.lng === "number");
+  let checked = 0, fixed = 0, skipped = 0, failed = 0;
+
+  progressEl.innerHTML = `<p style="font-size:13.5px;color:var(--text-soft);">Checking ${targets.length} listings — this respects the map service's rate limit, so it takes about 1 second per listing.</p>`;
+
+  for(const l of targets){
+    checked++;
+    progressEl.querySelector("p").textContent = `Checking ${checked} of ${targets.length}... (${fixed} fixed so far)`;
+    try{
+      const correctLocation = await reverseGeocode(l.lat, l.lng);
+      if(correctLocation && correctLocation !== l.location){
+        if(isDefaultId(l.id)){
+          await persistOverride(l.id, { location: correctLocation });
+        } else {
+          await persistListing({ ...l, location: correctLocation });
+        }
+        fixed++;
+      } else {
+        skipped++;
+      }
+    }catch(err){
+      console.log("Location fix failed for listing " + l.id + ":", err);
+      failed++;
+    }
+    // Nominatim's usage policy allows roughly 1 request/second — stay under that.
+    await sleep(1100);
+  }
+
+  await refreshAllListings();
+  renderAdminTable();
+
+  btn.disabled = false;
+  btn.textContent = "Run one-time location fix";
+  progressEl.innerHTML = `<p style="font-size:13.5px;color:var(--accent-dark);font-weight:600;">Done — checked ${checked}, corrected ${fixed}, already fine ${skipped}${failed ? ", couldn't check " + failed : ""}.</p>`;
+}
+
+let bulkSearchResults = [];
+
+async function fetchOverpass(query, onStatus){
+  const servers = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.openstreetmap.ru/api/interpreter"
+  ];
+  let lastErr = null;
+  // Two full rounds through every mirror before actually giving up — a single
+  // failed request against one busy server used to end the whole search.
+  for(let round = 1; round <= 2; round++){
+    for(const server of servers){
+      try{
+        if(onStatus) onStatus(server, round);
+        const res = await fetch(server, { method: "POST", body: "data=" + encodeURIComponent(query) });
+        if(!res.ok) throw new Error("Server responded " + res.status);
+        return await res.json();
+      }catch(err){
+        lastErr = err;
+        console.log("Overpass server failed (" + server + ", round " + round + "):", err);
+      }
+    }
+    if(round < 2) await sleep(2000); // brief pause before retrying all mirrors again
+  }
+  throw lastErr;
+}
+
+async function fetchWithRetry(url, options, attempts, delayMs){
+  let lastErr = null;
+  for(let i = 1; i <= attempts; i++){
+    try{
+      const res = await fetch(url, options);
+      if(!res.ok) throw new Error("Server responded " + res.status);
+      return res;
+    }catch(err){
+      lastErr = err;
+      console.log("Request failed (attempt " + i + "/" + attempts + "):", err);
+      if(i < attempts) await sleep(delayMs);
+    }
+  }
+  throw lastErr;
+}
+
+async function bulkSearchPlaces(){
+  const area = document.getElementById("bulkArea").value.trim();
+  const radius = document.getElementById("bulkRadius").value;
+  const resultsBox = document.getElementById("bulkResults");
+
+  const wantHotel = document.getElementById("bulkHotel").checked;
+  const wantGuesthouse = document.getElementById("bulkGuesthouse").checked;
+  const wantMotel = document.getElementById("bulkMotel").checked;
+  const wantRestaurant = document.getElementById("bulkRestaurant").checked;
+
+  if(!area){ alert("Type an area to search first."); return; }
+  if(!wantHotel && !wantGuesthouse && !wantMotel && !wantRestaurant){ alert("Pick at least one category."); return; }
+
+  resultsBox.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">Locating ' + area + '...</p>';
+
+  try{
+    // Step 1: geocode the area to a center point (free, OpenStreetMap Nominatim)
+    // Retries a few times before giving up — a single dropped request used to
+    // fail the whole search immediately.
+    const geoRes = await fetchWithRetry(
+      "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ug&q=" + encodeURIComponent(area),
+      { headers: { "Accept-Language": "en" } },
+      3, 1500
+    );
+    const geoData = await geoRes.json();
+    if(!geoData || geoData.length === 0){
+      resultsBox.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">Couldn\'t find that area — try a more specific name.</p>';
+      return;
+    }
+    const centerLat = geoData[0].lat, centerLng = geoData[0].lon;
+
+    resultsBox.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">Searching nearby places... (this can take a few seconds)</p>';
+
+    // Step 2: query Overpass for real places tagged in this area (free, open data)
+    // "nwr" = node, way, AND relation — many real places (especially bigger
+    // hotels/guesthouses) are mapped as a building outline or a group of
+    // buildings, not a single point, so a node-only search silently missed them.
+    // "out center" gives us a usable lat/lng for those too.
+    const tagParts = [];
+    if(wantHotel) tagParts.push(`nwr["tourism"="hotel"](around:${radius},${centerLat},${centerLng});`);
+    if(wantGuesthouse) tagParts.push(`nwr["tourism"="guest_house"](around:${radius},${centerLat},${centerLng});`);
+    if(wantMotel) tagParts.push(`nwr["tourism"="motel"](around:${radius},${centerLat},${centerLng});`);
+    if(wantRestaurant) tagParts.push(`nwr["amenity"="restaurant"](around:${radius},${centerLat},${centerLng});`);
+
+    const query = `[out:json][timeout:40];(${tagParts.join("")});out center;`;
+    const overpassData = await fetchOverpass(query, (server, round) => {
+      const label = server.replace("https://", "").split("/")[0];
+      resultsBox.innerHTML = `<p style="font-size:13.5px;color:var(--text-soft);">Searching nearby places via ${label}${round > 1 ? " (retrying...)" : ""}...</p>`;
+    });
+
+    const named = (overpassData.elements || []).filter(el => {
+      if(!el.tags || !el.tags.name) return false;
+      const lat = el.lat !== undefined ? el.lat : (el.center ? el.center.lat : null);
+      const lng = el.lon !== undefined ? el.lon : (el.center ? el.center.lon : null);
+      return lat !== null && lng !== null;
+    });
+    if(named.length === 0){
+      resultsBox.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">No named places found in that radius — try widening it or a nearby area.</p>';
+      return;
+    }
+
+    // Step 3: resolve each place's real area from its own OSM address tags
+    // when present; otherwise look it up from its actual coordinates. This is
+    // deliberately per-place — it's what stops every result in a wide 20km
+    // search from getting lumped under whatever area name you typed in.
+    resultsBox.innerHTML = `<p style="font-size:13.5px;color:var(--text-soft);">Found ${named.length} places — figuring out exactly where each one is...</p>`;
+
+    const resolvedPlaces = [];
+    for(const el of named){
+      const lat = el.lat !== undefined ? el.lat : el.center.lat;
+      const lng = el.lon !== undefined ? el.lon : el.center.lon;
+      let category = "Hotel";
+      if(el.tags.tourism === "guest_house") category = "Guesthouse";
+      else if(el.tags.tourism === "motel") category = "Motel";
+      else if(el.tags.amenity === "restaurant") category = "Restaurant";
+
+      const realArea = el.tags["addr:suburb"] || el.tags["addr:neighbourhood"] || el.tags["addr:city"];
+      const realCity = el.tags["addr:city"];
+      let resolvedLocation;
+      if(realArea && realCity && realArea !== realCity){
+        resolvedLocation = realArea + ", " + realCity;
+      } else if(realArea || realCity){
+        resolvedLocation = realArea || realCity;
+      } else {
+        // OSM has no address tags on this one — look up its real area from
+        // its actual coordinates instead of defaulting to the typed search term.
+        try{
+          resolvedLocation = await reverseGeocode(lat, lng);
+        }catch(err){
+          console.log("Reverse geocode failed for " + el.tags.name + ":", err);
+        }
+        if(!resolvedLocation) resolvedLocation = area;
+        await sleep(1100); // stay under Nominatim's ~1 request/second usage policy
+      }
+      resolvedPlaces.push({ name: el.tags.name, category, lat, lng, location: resolvedLocation });
+      resultsBox.innerHTML = `<p style="font-size:13.5px;color:var(--text-soft);">Resolved ${resolvedPlaces.length} of ${named.length}...</p>`;
+    }
+
+    const existingNames = new Set(listings.map(l => l.name.toLowerCase()));
+    const allFound = resolvedPlaces;
+    bulkSearchResults = allFound.filter(r => !existingNames.has(r.name.toLowerCase()));
+    const skippedCount = allFound.length - bulkSearchResults.length;
+
+    if(bulkSearchResults.length === 0){
+      resultsBox.innerHTML = `<p style="font-size:13.5px;color:var(--text-soft);">Found ${allFound.length} places, but all of them are already on your site.</p>`;
+      return;
+    }
+
+    resultsBox.innerHTML = `
+      <p style="font-size:13.5px;font-weight:600;margin-bottom:8px;">${bulkSearchResults.length} new places found${skippedCount > 0 ? ` (${skippedCount} already on your site, hidden)` : ""}</p>
+      <div style="max-height:320px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:8px;">
+        ${bulkSearchResults.map((r,i) => `
+          <label style="display:flex;align-items:center;gap:10px;padding:7px 6px;font-size:13.5px;border-bottom:1px solid var(--border);">
+            <input type="checkbox" class="bulkPick" data-i="${i}" checked style="width:auto;">
+            <span style="flex:1;">${esc(r.name)}</span>
+            <span style="color:var(--text-soft);font-size:12.5px;">${esc(r.category)} · ${esc(r.location)}</span>
+          </label>
+        `).join("")}
+      </div>
+      <button type="button" id="bulkAddBtn" class="btn-primary" style="margin-top:12px;" onclick="bulkAddSelected()">Add selected to site</button>
+    `;
+  }catch(err){
+    resultsBox.innerHTML = `
+      <p style="font-size:13.5px;color:var(--text-soft);">Couldn't reach the free map service after several tries — it's likely just busy right now, not a problem with your connection or the search itself.</p>
+      <button type="button" class="btn-ghost" style="margin-top:8px;" onclick="bulkSearchPlaces()">Try again</button>
+    `;
+    console.log("Bulk import error:", err);
+  }
+}
+
+async function bulkAddSelected(){
+  const checked = Array.from(document.querySelectorAll(".bulkPick:checked")).map(cb => bulkSearchResults[Number(cb.dataset.i)]);
+  if(checked.length === 0){ alert("Nothing selected."); return; }
+
+  const btn = document.getElementById("bulkAddBtn");
+  const originalText = btn.textContent;
+  btn.textContent = "Adding...";
+  btn.disabled = true;
+
+  const existingNames = new Set(listings.map(l => l.name.toLowerCase()));
+  const toAdd = [];
+  let added = 0;
+
+  checked.forEach((r, idx) => {
+    if(existingNames.has(r.name.toLowerCase())) return; // skip obvious duplicates
+    toAdd.push({
+      id: Date.now() + idx,
+      name: r.name,
+      category: r.category,
+      location: r.location,
+      price: null,
+      capacity: 2,
+      lat: r.lat,
+      lng: r.lng,
+      rating: 4.8,
+      basic: true,
+      guestFavorite: false,
+      verified: false,
+      description: "Details coming soon — contact us to enquire.",
+      images: ["https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=70&auto=format"],
+      amenities: [],
+      hasOwnSystem: false,
+      ownerEmail: "",
+      externalBookingUrl: ""
+    });
+    added++;
+  });
+
+  try{
+    await persistManyListings(toAdd);
+    await refreshAllListings();
+    renderAdminTable();
+    alert(added + " places added — " + (firebaseReady ? "live for everyone now." : "visible on this browser for now (connect Firebase to make it live for everyone).") + " Skipped any exact name duplicates.");
+  }catch(err){
+    alert("Something went wrong adding these — check your connection and try again.");
+    console.log("bulkAddSelected error:", err);
+  }finally{
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }
+  document.getElementById("bulkResults").innerHTML = "";
+}
+async function searchGeocode(){
+  const query = document.getElementById("admGeoSearch").value.trim();
+  const resultsBox = document.getElementById("geoResults");
+  if(!query){ resultsBox.innerHTML = ""; return; }
+
+  resultsBox.innerHTML = '<p style="font-size:13px;color:var(--text-soft);">Searching...</p>';
+
+  try{
+    // Free geocoding via OpenStreetMap's Nominatim — no API key needed.
+    // Biased toward Uganda, but will still return results elsewhere if nothing local matches.
+    const url = "https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=ug&q=" + encodeURIComponent(query);
+    const res = await fetch(url, { headers: { "Accept-Language": "en" } });
+    const data = await res.json();
+
+    if(!data || data.length === 0){
+      resultsBox.innerHTML = '<p style="font-size:13px;color:var(--text-soft);">No matches found — try a broader search, or enter coordinates manually below.</p>';
+      return;
+    }
+
+    resultsBox.innerHTML = data.map((r, i) => `
+      <div onclick='selectGeoResult(${r.lat}, ${r.lon}, ${JSON.stringify(r.display_name)})'
+           style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;cursor:pointer;font-size:13.5px;">
+        ${r.display_name}
+      </div>
+    `).join("");
+  }catch(err){
+    resultsBox.innerHTML = '<p style="font-size:13px;color:var(--text-soft);">Search failed — check your internet connection, or enter coordinates manually below.</p>';
+    console.log("Geocode error:", err);
+  }
+}
+
+function selectGeoResult(lat, lng, displayName){
+  document.getElementById("admLat").value = lat;
+  document.getElementById("admLng").value = lng;
+  if(!document.getElementById("admLocation").value){
+    document.getElementById("admLocation").value = displayName.split(",").slice(0,2).join(",").trim();
+  }
+  document.getElementById("geoResults").innerHTML = '<p style="font-size:13px;color:var(--accent-dark);">✓ Location set</p>';
+}
+
+function updateRequiredAdminFields(){
+  const quick = document.getElementById("admQuickAdd").checked;
+  const hasOwn = document.getElementById("admHasOwnSystem").checked;
+  const locationOnly = document.getElementById("admLocationOnly").checked;
+  const relaxed = quick || hasOwn || locationOnly;
+  ["admPrice","admDescription"].forEach(id => {
+    document.getElementById(id).required = !relaxed;
+  });
+  const filesChosen = document.getElementById("admImageFiles").files.length > 0;
+  document.getElementById("admImages").required = !relaxed && !filesChosen;
+}
+
+function toggleQuickAdd(){
+  updateRequiredAdminFields();
+}
+
+function toggleAdminBookingFields(){
+  const hasOwn = document.getElementById("admHasOwnSystem").checked;
+  document.getElementById("admOwnerEmailField").style.display = hasOwn ? "none" : "block";
+  document.getElementById("admWeb3FormsKeyField").style.display = hasOwn ? "none" : "block";
+  document.getElementById("admExternalUrlField").style.display = hasOwn ? "block" : "none";
+  document.getElementById("admBookingTypeField").style.display = hasOwn ? "none" : "block";
+  document.getElementById("admReservationNoteField").style.display = hasOwn ? "none" : "block";
+  updateRequiredAdminFields();
+}
+
+function toggleLocationOnlyFields(){
+  const locationOnly = document.getElementById("admLocationOnly").checked;
+  // Booking, rooms, and contact-button fields don't apply to location-only places
+  document.getElementById("admHasOwnSystemField").style.display = locationOnly ? "none" : "block";
+  document.getElementById("admOwnerPhoneField").style.display = locationOnly ? "none" : "block";
+  document.getElementById("admOwnerEmailField").style.display = locationOnly ? "none" : "block";
+  document.getElementById("admWeb3FormsKeyField").style.display = locationOnly ? "none" : "block";
+  document.getElementById("admExternalUrlField").style.display = "none";
+  document.getElementById("admBookingTypeField").style.display = locationOnly ? "none" : "block";
+  document.getElementById("admReservationNoteField").style.display = locationOnly ? "none" : "block";
+  if(locationOnly) document.getElementById("admHasOwnSystem").checked = false;
+  if(!locationOnly) toggleAdminBookingFields(); // re-apply hasOwn-based visibility, not just location-only's
+  updateRequiredAdminFields();
+}
+
+function resetAdminForm(){
+  pendingSubmissionId = null;
+  document.getElementById("adminForm").reset();
+  document.getElementById("adminEditId").value = "";
+  document.getElementById("adminFormTitle").textContent = "Add a new listing";
+  document.getElementById("admImageFilesProgress").innerHTML = "";
+  toggleAdminBookingFields();
+  toggleLocationOnlyFields();
+  toggleQuickAdd();
+}
+
+async function uploadImageToStorage(file, pathPrefix){
+  if(!storageReady) throw new Error("Firebase Storage isn't enabled yet (Firebase Console → Storage → Get started).");
+  const ref = storage.ref().child(pathPrefix + "/" + Date.now() + "-" + file.name.replace(/\s+/g, "_"));
+  await ref.put(file);
+  return await ref.getDownloadURL();
+}
+
+async function saveListingFromAdmin(e){
+  e.preventDefault();
+  const editId = document.getElementById("adminEditId").value;
+  const hasOwn = document.getElementById("admHasOwnSystem").checked;
+  const isQuick = document.getElementById("admQuickAdd").checked;
+  const PLACEHOLDER_IMG = "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=70&auto=format";
+
+  const files = Array.from(document.getElementById("admImageFiles").files);
+  let uploadedUrls = [];
+  if(files.length > 0){
+    const progressEl = document.getElementById("admImageFilesProgress");
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    for(let i = 0; i < files.length; i++){
+      progressEl.innerHTML = `<p style="font-size:12.5px;color:var(--text-soft);">Uploading photo ${i+1} of ${files.length}...</p>`;
+      try{
+        const url = await uploadImageToStorage(files[i], "listings");
+        uploadedUrls.push(url);
+      }catch(err){
+        console.log("Photo upload failed:", err);
+        alert("One of your photos didn't upload: " + err.message + "\\nYou can still paste a link for it instead, or try again.");
+      }
+    }
+    progressEl.innerHTML = uploadedUrls.length > 0 ? `<p style="font-size:12.5px;color:var(--accent-dark);">✓ ${uploadedUrls.length} photo(s) uploaded.</p>` : "";
+    submitBtn.disabled = false;
+  }
+
+  const pastedUrls = document.getElementById("admImages").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const allImages = uploadedUrls.concat(pastedUrls);
+
+  const listing = {
+    id: editId ? Number(editId) : Date.now(),
+    name: document.getElementById("admName").value,
+    category: document.getElementById("admCategory").value,
+    location: document.getElementById("admLocation").value,
+    price: document.getElementById("admPrice").value ? Number(document.getElementById("admPrice").value) : null,
+    capacity: document.getElementById("admCapacity").value ? Number(document.getElementById("admCapacity").value) : null,
+    lat: Number(document.getElementById("admLat").value),
+    lng: Number(document.getElementById("admLng").value),
+    rating: 4.8,
+    basic: isQuick,
+    guestFavorite: document.getElementById("admGuestFavorite").checked,
+    verified: document.getElementById("admVerified").checked,
+    description: document.getElementById("admDescription").value || (hasOwn ? "Full details, photos and pricing are on their own booking site — tap below to view and book." : "Details coming soon — contact us to enquire."),
+    images: allImages.length ? allImages : [PLACEHOLDER_IMG],
+    amenities: document.getElementById("admAmenities").value.split(",").map(s => s.trim()).filter(Boolean),
+    services: document.getElementById("admServices").value.split(",").map(s => s.trim()).filter(Boolean),
+    locationOnly: document.getElementById("admLocationOnly").checked,
+    bookingType: document.getElementById("admBookingType").value,
+    reservationNote: document.getElementById("admReservationNote").value.trim(),
+    rooms: document.getElementById("admRooms").value.split("\n").map(s => s.trim()).filter(Boolean).map((line, i) => {
+      const parts = line.split("|").map(p => p.trim());
+      return { id: "r" + (i+1), name: parts[0] || "Room", price: Number(parts[1]) || 0, capacity: Number(parts[2]) || 2, image: parts[3] || "" };
+    }),
+    hasOwnSystem: hasOwn,
+    ownerPhone: hasOwn ? "" : document.getElementById("admOwnerPhone").value.replace(/[^0-9]/g, ""),
+    ownerEmail: hasOwn ? "" : document.getElementById("admOwnerEmail").value,
+    web3formsKey: hasOwn ? "" : document.getElementById("admWeb3FormsKey").value.trim(),
+    externalBookingUrl: hasOwn ? document.getElementById("admExternalUrl").value : ""
+  };
+
+  if(editId && isDefaultId(Number(editId))){
+    const { id: _drop, ...fields } = listing;
+    await persistOverride(Number(editId), fields);
+  } else {
+    await persistListing(listing);
+  }
+  const finishedSubmissionId = pendingSubmissionId;
+  if(finishedSubmissionId) await removeSubmission(finishedSubmissionId);
+  await refreshAllListings();
+  resetAdminForm();
+  renderAdminTable();
+  if(finishedSubmissionId) renderSubmissionsTable();
+  alert("Saved — " + (firebaseReady ? "live for everyone now." : "visible on this browser for now (connect Firebase to make it live for everyone)."));
+}
+
+function editListing(id){
+  const l = listings.find(x => x.id === id);
+  if(!l) return;
+  document.getElementById("adminEditId").value = l.id;
+  document.getElementById("adminFormTitle").textContent = "Edit listing";
+  document.getElementById("admName").value = l.name;
+  document.getElementById("admCategory").value = l.category;
+  document.getElementById("admLocation").value = l.location;
+  document.getElementById("admPrice").value = l.price || "";
+  document.getElementById("admCapacity").value = l.capacity || "";
+  document.getElementById("admLat").value = l.lat;
+  document.getElementById("admLng").value = l.lng;
+  document.getElementById("admDescription").value = l.description;
+  document.getElementById("admImages").value = l.images.join("\n");
+  document.getElementById("admAmenities").value = l.amenities.join(", ");
+  document.getElementById("admServices").value = (l.services || []).join(", ");
+  document.getElementById("admLocationOnly").checked = !!l.locationOnly;
+  document.getElementById("admBookingType").value = l.bookingType || "stay";
+  document.getElementById("admReservationNote").value = l.reservationNote || "";
+  document.getElementById("admRooms").value = (l.rooms || []).map(r => [r.name, r.price, r.capacity, r.image || ""].join(" | ")).join("\n");
+  document.getElementById("admVerified").checked = l.verified;
+  document.getElementById("admGuestFavorite").checked = l.guestFavorite;
+  document.getElementById("admHasOwnSystem").checked = l.hasOwnSystem;
+  document.getElementById("admOwnerPhone").value = l.ownerPhone || "";
+  document.getElementById("admOwnerEmail").value = l.ownerEmail || "";
+  document.getElementById("admWeb3FormsKey").value = l.web3formsKey || "";
+  document.getElementById("admExternalUrl").value = l.externalBookingUrl || "";
+  document.getElementById("admQuickAdd").checked = !!l.basic;
+  toggleQuickAdd();
+  toggleAdminBookingFields();
+  toggleLocationOnlyFields();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+async function deleteListing(id){
+  if(!confirm("Delete this listing? This can't be undone.")) return;
+  if(isDefaultId(id)){
+    const overrides = await fetchOverrides();
+    await persistOverride(id, {...(overrides[id]||{}), hidden:true});
+  } else {
+    await removeListing(id);
+  }
+  await refreshAllListings();
+  renderAdminTable();
+}
+
+function renderAdminTable(){
+  const el = document.getElementById("adminListingsTable");
+  const searchEl = document.getElementById("adminListingSearch");
+  const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+  const filtered = q ? listings.filter(l => l.name.toLowerCase().includes(q)) : listings;
+  if(listings.length === 0){
+    el.innerHTML = '<p style="color:var(--text-soft);font-size:14px;">No listings to show.</p>';
+    return;
+  }
+  if(filtered.length === 0){
+    el.innerHTML = '<p style="color:var(--text-soft);font-size:14px;">No listings match "' + q + '".</p>';
+    return;
+  }
+  el.innerHTML = filtered.map(l => `
+    <div style="display:flex;align-items:center;gap:14px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+      <img src="${l.images[0] || ''}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--bg-soft);" loading="lazy" decoding="async">
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:14.5px;">${esc(l.name)} ${isDefaultId(l.id) ? '<span style="font-weight:400;color:var(--text-soft);font-size:12px;">(sample)</span>' : ''}</div>
+        <div style="font-size:13px;color:var(--text-soft);">${esc(l.category)} · ${esc(l.location)} · ${l.price != null ? formatUGX(l.price) : "No price yet"}</div>
+      </div>
+      <button class="btn-ghost" onclick="editListing(${l.id})">Edit</button>
+      <button class="btn-ghost" onclick="deleteListing(${l.id})">Delete</button>
+    </div>
+  `).join("");
+}
+
+/* ---------- Host submissions: photos go to Cloudflare R2, details go to Firestore ---------- */
+// Paste your Worker's address here (the link ending in workers.dev), no slash at the end.
+const UPLOAD_WORKER_URL = "https://fb-uploads.hellofinebooking.workers.dev";
+const MAX_HOST_PHOTOS = 8;
+let hostPhotos = [];
+let pendingSubmissionId = null;
+let adminSubmissions = [];
+
+function hostEsc(str){
+  return String(str == null ? "" : str).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function addHostPhotos(input){
+  const picked = Array.from(input.files || []);
+  let skipped = 0;
+  picked.forEach(f => {
+    const looksLikeImage = (f.type && f.type.indexOf("image/") === 0) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
+    if(looksLikeImage && hostPhotos.length < MAX_HOST_PHOTOS) hostPhotos.push(f); else skipped++;
+  });
+  input.value = "";
+  if(skipped) alert("You can add up to " + MAX_HOST_PHOTOS + " photos — some were left out.");
+  renderHostPhotoPreview();
+}
+
+function removeHostPhoto(i){
+  hostPhotos.splice(i, 1);
+  renderHostPhotoPreview();
+}
+
+function renderHostPhotoPreview(){
+  const el = document.getElementById("hostPhotoPreview");
+  if(!el) return;
+  el.innerHTML = "";
+  hostPhotos.forEach((f, i) => {
+    const item = document.createElement("div");
+    item.className = "host-photo-item";
+    const img = document.createElement("img");
+    img.alt = "";
+    img.onerror = function(){ this.style.display = "none"; };
+    img.src = URL.createObjectURL(f);
+    const x = document.createElement("button");
+    x.type = "button";
+    x.textContent = "×";
+    x.setAttribute("aria-label", "Remove photo");
+    x.onclick = function(){ removeHostPhoto(i); };
+    item.appendChild(img);
+    item.appendChild(x);
+    el.appendChild(item);
+  });
+}
+
+// Shrinks to max 1600px and converts to JPEG on the phone itself.
+async function prepareHostPhoto(file){
+  let source;
+  try{
+    source = await createImageBitmap(file);
+  }catch(err){
+    source = await new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("This photo format can't be read on your phone")); };
+      img.src = url;
+    });
+  }
+  const w0 = source.width || source.naturalWidth;
+  const h0 = source.height || source.naturalHeight;
+  const scale = Math.min(1, 1600 / Math.max(w0, h0));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(w0 * scale);
+  canvas.height = Math.round(h0 * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.82));
+  if(!blob) throw new Error("Could not prepare this photo");
+  return blob;
+}
+
+async function uploadHostPhoto(blob, folder){
+  const fd = new FormData();
+  fd.append("photo", blob, "photo.jpg");
+  fd.append("folder", folder);
+  const res = await fetch(UPLOAD_WORKER_URL, { method:"POST", body: fd });
+  let data = {};
+  try{ data = await res.json(); }catch(err){}
+  if(!res.ok || !data.url) throw new Error(data.error || "Upload failed");
+  return data.url;
+}
+
+async function persistSubmission(sub){
+  if(!firebaseReady) return false;
+  try{ await db.collection("submissions").doc(sub.id).set(sub); return true; }
+  catch(err){ console.log("Submission write failed:", err); return false; }
+}
+
+async function fetchSubmissions(){
+  if(!firebaseReady) return [];
+  try{
+    const snap = await db.collection("submissions").orderBy("createdAt", "desc").get();
+    return snap.docs.map(d => d.data());
+  }catch(err){ console.log("Submission read failed:", err); return []; }
+}
+
+async function removeSubmission(id){
+  if(!firebaseReady) return;
+  try{ await db.collection("submissions").doc(id).delete(); }
+  catch(err){ console.log("Submission delete failed:", err); }
+}
+
+async function submitHostForm(e){
+  e.preventDefault();
+  const honeypot = document.querySelector('#hostForm input[name="_gotcha"]');
+  if(honeypot && honeypot.value) return;
+
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const statusEl = document.getElementById("hostSubmitStatus");
+  submitBtn.disabled = true;
+
+    const placeSlug = document.getElementById("hostPlaceName").value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "place";
+  const photoFolder = placeSlug + "-" + Math.random().toString(36).slice(2, 6);
+  
+  // 1) Photos -> Cloudflare R2 through the Worker
+  const photoUrls = [];
+  let failed = 0;
+  const workerReady = UPLOAD_WORKER_URL.indexOf("https://") === 0;
+  if(hostPhotos.length > 0 && !workerReady){
+    failed = hostPhotos.length;
+  } else {
+    for(let i = 0; i < hostPhotos.length; i++){
+      statusEl.textContent = "Uploading photo " + (i + 1) + " of " + hostPhotos.length + "...";
+      try{
+        const blob = await prepareHostPhoto(hostPhotos[i]);
+        photoUrls.push(await uploadHostPhoto(blob, photoFolder));
+      }catch(err){
+        console.log("Host photo failed:", err);
+        failed++;
+      }
+    }
+  }
+  if(failed > 0){
+    const go = confirm(failed + " photo(s) didn't upload. Send your details anyway? (You can reply to our email with the photos.)");
+    if(!go){ submitBtn.disabled = false; statusEl.textContent = ""; return; }
+  }
+
+  // 2) Details
+  statusEl.textContent = "Sending your details...";
+  const v = id => document.getElementById(id).value.trim();
+  const sub = {
+    id: "s" + Date.now() + Math.random().toString(36).slice(2, 6),
+    status: "pending",
+    createdAt: Date.now(),
+    name: v("hostPlaceName"),
+    category: v("hostCategory"),
+    location: v("hostLocation"),
+    hostName: v("hostName"),
+    hostPhone: v("hostPhone"),
+    hostEmail: v("hostEmail"),
+    bookingType: v("hostBookingType"),
+    price: v("hostPrice") ? Number(v("hostPrice")) : null,
+    capacity: v("hostCapacity") ? Number(v("hostCapacity")) : null,
+    reservationNote: v("hostReservationNote"),
+    description: v("hostDescription"),
+    amenities: v("hostAmenities"),
+    services: v("hostServices"),
+    rooms: document.getElementById("hostRooms").value.trim(),
+        photos: photoUrls,
+    photoFolder: photoFolder
+  };
+
+  const saved = await persistSubmission(sub);
+
+  // 3) Email notification to you (kept, so nothing is lost even if Firestore fails)
+  const formData = new FormData();
+  formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+  formData.append("subject", "New host submission — " + sub.name);
+  formData.append("place_name", sub.name);
+  formData.append("category", sub.category);
+  formData.append("location", sub.location);
+  formData.append("host_name", sub.hostName);
+  formData.append("host_phone", sub.hostPhone);
+  formData.append("host_email", sub.hostEmail);
+  formData.append("booking_type", sub.bookingType);
+  formData.append("price", sub.price == null ? "" : sub.price);
+  formData.append("capacity", sub.capacity == null ? "" : sub.capacity);
+  formData.append("reservation_terms", sub.reservationNote);
+  formData.append("description", sub.description);
+  formData.append("amenities", sub.amenities);
+  formData.append("services", sub.services);
+  formData.append("rooms", sub.rooms);
+  formData.append("photo_links", photoUrls.join("\n"));
+  let emailed = false;
+  try{
+    const res = await fetch("https://api.web3forms.com/submit", { method:"POST", body: formData });
+    emailed = res.ok;
+  }catch(err){
+    console.log("Host form email error:", err);
+  }
+
+  submitBtn.disabled = false;
+  statusEl.textContent = "";
+  if(!saved && !emailed){
+    alert("We couldn't send your submission — please check your connection and try again.");
+    return;
+  }
+  alert("Thanks — we've got your submission and will reach out on WhatsApp or email soon.");
+  document.getElementById("hostForm").reset();
+  hostPhotos = [];
+  renderHostPhotoPreview();
+  showView("view-home");
+}
+
+/* ---------- Admin: host submissions list ---------- */
+async function renderSubmissionsTable(){
+  const el = document.getElementById("submissionsTable");
+  if(!el) return;
+  el.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">Loading...</p>';
+  adminSubmissions = await fetchSubmissions();
+  const badge = document.getElementById("submissionsCountBadge");
+  if(badge) badge.textContent = adminSubmissions.length ? "(" + adminSubmissions.length + ")" : "";
+  if(adminSubmissions.length === 0){
+    el.innerHTML = '<p style="font-size:13.5px;color:var(--text-soft);">No host submissions waiting.</p>';
+    return;
+  }
+  el.innerHTML = adminSubmissions.map(sub => {
+    const digits = String(sub.hostPhone || "").replace(/[^0-9]/g, "");
+    const wa = digits.charAt(0) === "0" ? "256" + digits.slice(1) : digits;
+    const photos = (sub.photos || []).filter(u => /^https:\/\//.test(u));
+    const typeLabel = sub.bookingType === "table" ? "Reserve a table" : sub.bookingType === "location" ? "Location only" : "Book a stay";
+    const when = sub.createdAt ? new Date(sub.createdAt).toLocaleDateString() : "";
+    return `
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;">
+      <div style="font-weight:600;font-size:15px;">${hostEsc(sub.name)} <span style="font-weight:400;color:var(--text-soft);font-size:12.5px;">· ${hostEsc(sub.category)} · ${hostEsc(typeLabel)} · ${hostEsc(when)}</span></div>
+      <div style="font-size:13px;color:var(--text-soft);margin-top:2px;">${hostEsc(sub.location)}${sub.price != null ? " · " + formatUGX(sub.price) : ""}${sub.capacity ? " · fits " + hostEsc(sub.capacity) : ""}</div>
+      <div style="font-size:13px;margin-top:6px;">${hostEsc(sub.hostName)} · <a href="https://wa.me/${hostEsc(wa)}" target="_blank" rel="noopener">${hostEsc(sub.hostPhone)}</a> · ${hostEsc(sub.hostEmail)}</div>
+      ${photos.length ? '<div class="sub-photos">' + photos.map(u => '<a href="' + hostEsc(u) + '" target="_blank" rel="noopener"><img src="' + hostEsc(u) + '" loading="lazy" alt=""></a>').join("") + '</div>' : '<div style="font-size:12.5px;color:var(--text-soft);margin:6px 0;">No photos uploaded.</div>'}
+      <div style="font-size:13px;color:var(--text-soft);margin-bottom:10px;">${hostEsc((sub.description || "").slice(0, 160))}${(sub.description || "").length > 160 ? "..." : ""}</div>
+      <button class="btn-primary" style="padding:8px 16px;" data-id="${hostEsc(sub.id)}" onclick="reviewSubmission(this.dataset.id)">Review &amp; publish</button>
+      <button class="btn-ghost" data-id="${hostEsc(sub.id)}" onclick="rejectSubmission(this.dataset.id)">Reject</button>
+    </div>`;
+  }).join("");
+}
+
+function reviewSubmission(id){
+  const sub = adminSubmissions.find(x => x.id === id);
+  if(!sub) return;
+  resetAdminForm();
+  const set = (fid, val) => { document.getElementById(fid).value = val == null ? "" : val; };
+  set("admName", sub.name);
+  set("admCategory", sub.category);
+  set("admLocation", sub.location);
+  set("admPrice", sub.price);
+  set("admCapacity", sub.capacity);
+  set("admDescription", sub.description);
+  set("admImages", (sub.photos || []).filter(u => /^https:\/\//.test(u)).join("\n"));
+  set("admAmenities", sub.amenities);
+  set("admServices", sub.services);
+  set("admReservationNote", sub.reservationNote);
+  set("admBookingType", sub.bookingType === "table" ? "table" : "stay");
+  document.getElementById("admLocationOnly").checked = sub.bookingType === "location";
+  const phoneDigits = String(sub.hostPhone || "").replace(/[^0-9]/g, "");
+  set("admOwnerPhone", phoneDigits.charAt(0) === "0" ? "256" + phoneDigits.slice(1) : phoneDigits);
+  set("admOwnerEmail", sub.hostEmail);
+  set("admRooms", String(sub.rooms || ""));
+  pendingSubmissionId = sub.id;
+  document.getElementById("adminFormTitle").textContent = "Publish host submission — add the map position, then Save";
+  toggleQuickAdd();
+  toggleAdminBookingFields();
+  toggleLocationOnlyFields();
+  document.getElementById("adminForm").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+async function rejectSubmission(id){
+  if(!confirm("Reject and remove this submission? This can't be undone.")) return;
+  await removeSubmission(id);
+  renderSubmissionsTable();
+}
+
+/* ---------- Init ---------- */
+// Show what we already have instantly (the built-in sample listings), so
+// images start loading immediately instead of the page sitting empty while
+// waiting on a Firestore round-trip. refreshAllListings() below then quietly
+// swaps in the real/overridden data once it arrives, re-rendering only then.
+// Secret admin entry point — there is no visible "Admin" link anywhere on
+// the site. Bookmark this exact URL (including the hash below) to get in:
+//   https://finebooking.netlify.app/#fb-mgmt-x7k2p9
+// Change the token below any time you want a different secret link.
+const SECRET_ADMIN_TOKEN = "fb-mgmt-x7k2p9";
+if(location.hash === "#" + SECRET_ADMIN_TOKEN){
+  history.replaceState(null, "", location.pathname + location.search);
+  openAdmin();
+}
+
+renderListings();
+refreshAllListings().then(() => {
+  const match = location.hash.match(/^#listing-(.+)$/);
+  if(match){
+    const target = listings.find(l => String(l.id) === match[1]);
+    if(target) openListing(target.id);
+  }
+});
+renderPartners();
+refreshPartners();
+toggleAdminBookingFields();
+toggleLocationOnlyFields();
+
+document.addEventListener("click", (e) => {
+  if(!e.target.closest(".field")){
+    document.getElementById("autocompleteList").style.display = "none";
+  }
+});
+</script>
+<script>
+window.fbUser=null;
+function fbIsAdmin(u){ return db && u ? db.collection("users").doc(u.uid).get().then(function(d){return d.exists && d.data().role==="admin";}).catch(function(){return false;}) : Promise.resolve(false); }
+var authMode="login";
+function setAuthMode(m){ authMode=m; var su=m==="signup";
+  document.getElementById("tabLogin").classList.toggle("on",!su); document.getElementById("tabSignup").classList.toggle("on",su);
+  document.getElementById("fldName").style.display=su?"block":"none"; document.getElementById("authForgot").style.display=su?"none":"inline";
+  document.getElementById("authGo").textContent=su?"Create account":"Log in";
+  document.getElementById("authTitle").textContent=su?"Create your account":"Welcome back";
+  document.getElementById("authSub").textContent=su?"Save places and follow your bookings in one place.":"Log in to see your bookings and saved places.";
+  document.getElementById("authPass").autocomplete=su?"new-password":"current-password"; authMsg(""); }
+function authMsg(t,ok){ var e=document.getElementById("authMsg"); e.textContent=t; e.className="auth-msg"+(ok?" ok":""); }
+function authErr(e){ var c=e&&e.code||""; return c==="auth/email-already-in-use"?"That email already has an account. Log in instead.":c==="auth/weak-password"?"Use a password with at least 6 characters.":c==="auth/invalid-email"?"That email doesn't look right.":(c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-credential"||c==="auth/invalid-login-credentials")?"Wrong email or password.":c==="auth/too-many-requests"?"Too many tries. Wait a minute and try again.":c==="auth/popup-closed-by-user"?"":"Something went wrong. Check your connection and try again."; }
+function showAuth(m){ setAuthMode(m||"login"); showView("view-auth"); }
+function openAccount(){ if(!auth){ alert("Accounts aren't available right now."); return; } if(window.fbUser){ renderAccount(); showView("view-account"); } else showAuth("login"); }
+async function submitAuth(){
+  if(!auth){ authMsg("Accounts aren't available right now."); return; }
+  var email=document.getElementById("authEmail").value.trim(), pass=document.getElementById("authPass").value, name=document.getElementById("authName").value.trim();
+  if(!email||!pass){ authMsg("Enter your email and password."); return; }
+  if(authMode==="signup"&&!name){ authMsg("Enter your name."); return; }
+  var b=document.getElementById("authGo"); b.disabled=true; authMsg("");
+  try{
+    if(authMode==="signup"){ var c=await auth.createUserWithEmailAndPassword(email,pass); await c.user.updateProfile({displayName:name}); await fbEnsureGuest(c.user,name); }
+    else{ await auth.signInWithEmailAndPassword(email,pass); }
+    afterAuth();
+  }catch(e){ authMsg(authErr(e)); } b.disabled=false;
+}
+async function googleAuth(){
+  if(!auth) return;
+  try{ var c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); await fbEnsureGuest(c.user,c.user.displayName||""); afterAuth(); }
+  catch(e){ var m=authErr(e); if(m) authMsg(m); }
+}
+async function forgotPassword(){
+  var email=document.getElementById("authEmail").value.trim(); if(!email){ authMsg("Type your email above first."); return; }
+  try{ await auth.sendPasswordResetEmail(email); authMsg("Reset link sent. Check your email.",true); }catch(e){ authMsg(authErr(e)); }
+}
+function afterAuth(){ document.getElementById("authPass").value=""; renderAccount(); showView("view-account"); }
+async function fbEnsureGuest(u,name){
+  if(!db) return; var ref=db.collection("guests").doc(u.uid);
+  try{ var d=await ref.get(); if(!d.exists){ await ref.set({name:name||"",email:u.email||"",saved:getSaved(),createdAt:Date.now()}); } }catch(e){}
+}
+async function fbSyncSaved(u){
+  if(!db) return; var ref=db.collection("guests").doc(u.uid);
+  try{ var d=await ref.get(); var remote=d.exists&&Array.isArray(d.data().saved)?d.data().saved:[]; var all=Array.from(new Set(remote.concat(getSaved())));
+    localStorage.setItem("fb_saved",JSON.stringify(all)); if(all.length!==remote.length) await ref.set({saved:all},{merge:true}); }catch(e){}
+}
+var _ts=toggleSave; toggleSave=function(id,btn,ev){ _ts(id,btn,ev); if(window.fbUser&&db){ db.collection("guests").doc(window.fbUser.uid).set({saved:getSaved()},{merge:true}).catch(function(){}); } };
+var _sb=startBooking; startBooking=function(id){ _sb(id); var u=window.fbUser; if(!u) return;
+  [["guestName",u.displayName],["guestEmail",u.email]].forEach(function(p){ var e=document.getElementById(p[0]); if(e&&!e.value&&p[1]) e.value=p[1]; }); };
+async function fbLogout(){ try{ await auth.signOut(); }catch(e){} goHome(); }
+function renderAccount(){
+  var u=window.fbUser||(auth&&auth.currentUser); if(!u) return; var n=u.displayName||u.email||"Guest";
+  document.getElementById("acctAv").textContent=n.charAt(0).toUpperCase(); document.getElementById("acctName").textContent=n; document.getElementById("acctEmail").textContent=u.email||"";
+  var box=document.getElementById("acctBookings"); box.innerHTML='<p style="color:var(--text-soft);font-size:14px">Loading…</p>';
+  if(!db){ box.innerHTML="<p>Bookings aren't available right now.</p>"; return; }
+  db.collection("bookings").where("guestUid","==",u.uid).get().then(function(s){
+    var a=s.docs.map(function(d){return d.data();}).sort(function(x,y){return (y.createdAt||0)-(x.createdAt||0);});
+    if(!a.length){ box.innerHTML='<p style="color:var(--text-soft);font-size:14px">No bookings yet. Find a place and send your first request.</p><button class="btn-primary" onclick="goHome()">Explore places</button>'; return; }
+    box.innerHTML=a.map(function(b){ return '<div class="bk-item" data-ref="'+esc(b.reference)+'" onclick="fbOpenBooking(this.dataset.ref)"><div><b>'+esc(b.listingName)+'</b><small>'+esc(b.reference)+' · '+esc(b.checkIn||"")+(b.checkOut?" → "+esc(b.checkOut):"")+'</small></div>'+statusBadgeHTML(b.status)+'</div>'; }).join("");
+  }).catch(function(){ box.innerHTML="<p>Couldn't load your bookings. Try again.</p>"; });
+}
+function fbOpenBooking(ref){ showView("view-track-booking"); var i=document.getElementById("trackRefInput"); i.value=ref; trackBooking(); }
+if(auth){ auth.onAuthStateChanged(function(u){ window.fbUser=u; document.getElementById("hdrAccount").textContent=u?(u.displayName||u.email||"?").charAt(0).toUpperCase():"👤"; document.getElementById("navAccount").querySelector(".ic").textContent=u?"☻":"☺"; if(u) fbSyncSaved(u); }); }
+function fbGoTo(id){showView("view-home");setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"});},60);}</script>
+</body>
+</html>

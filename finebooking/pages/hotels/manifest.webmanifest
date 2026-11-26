@@ -1,0 +1,21 @@
+{
+ "name": "Fine Booking Hotel Manager",
+ "short_name": "Hotel Manager",
+ "start_url": "/pages/hotels/overview.html",
+ "scope": "/pages/hotels/",
+ "display": "standalone",
+ "background_color": "#FAF8F5",
+ "theme_color": "#E0475A",
+ "icons": [
+  {
+   "src": "/pages/hotels/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/pages/hotels/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

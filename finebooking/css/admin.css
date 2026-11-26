@@ -1,0 +1,24 @@
+.grid .stat{display:block;text-decoration:none;color:inherit}
+.stat b{display:block;font:700 28px Poppins,sans-serif;color:var(--pink-d)}
+.stat span{color:var(--soft);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--pink-s);border-color:var(--pink);color:var(--pink-d)}
+.search{margin-bottom:14px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.row .info{min-width:0;flex:1 1 240px}
+.row .info b{display:block;overflow-wrap:anywhere}
+.row .info small{display:block;color:var(--soft);overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts .btn{padding:8px 12px;font-size:14px}
+.acts select{width:auto;padding:8px 10px;font-size:14px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--line);color:var(--soft)}
+.badge.pending{background:#FFF4DB;color:#8A6410}
+.badge.approved,.badge.confirmed{background:#E1F4E9;color:var(--ok)}
+.badge.suspended,.badge.rejected,.badge.declined{background:var(--pink-s);color:var(--pink-d)}
+.more{margin:16px 0;text-align:center}
+.err{color:var(--pink-d);margin:12px 0}
+.list-plain{list-style:none;margin:0;padding:0}
+.list-plain li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}

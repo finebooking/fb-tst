@@ -1,0 +1,14 @@
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.head h2{margin:0}
+.formcard{margin-top:14px}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:16px Inter,sans-serif}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.dow{font-size:12px;color:var(--soft);text-align:center}
+.day{border:1px solid var(--line);border-radius:8px;min-height:52px;padding:4px;font-size:13px;background:#fff}
+.day small{display:block;font-size:11px;color:var(--soft)}
+.day.part{background:#FFF4DB}.day.full{background:var(--pink-s)}.day.blk{background:#E8E3DB}
+.legend{font-size:13px;color:var(--soft)}.legend .day{display:inline-block;width:14px;min-height:14px;vertical-align:middle;margin:0 4px 0 10px}
+.badge.checked.in,.badge.checked.out,.badge.active{background:#E1F4E9;color:var(--ok)}
+.badge.expired{background:var(--pink-s);color:var(--pink-d)}
+@media(max-width:860px){.day{min-height:44px;font-size:12px}}

@@ -1,0 +1,1 @@
+startPage('hotels','reservations','Reservations').then(ctx => reservationsView({content:document.getElementById('content'), ctx, mode:'stay', capacityOf:async () => (await myDocs('rooms', ctx)).filter(r => r.status !== 'blocked' && r.status !== 'maintenance').length}));
